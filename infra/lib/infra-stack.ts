@@ -457,6 +457,9 @@ export class BackendStack extends cdk.Stack {
         WORK_PLAN_MODEL_ID: chatModelId,
         // where the signing key is kept, never the key itself
         JWT_KEY_SECRET_ARN: jwtKeySecret.secretArn,
+        // the app registrations ID tokens must be made for. Not secrets: every token and the iOS app carry them
+        GOOGLE_CLIENT_ID: '951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com',
+        MICROSOFT_CLIENT_ID: '05bb9039-dc7a-44e7-a85f-74481d6eba4e',
       },
     })
     // the only reader of the key. It can read that one secret and cannot change it.

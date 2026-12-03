@@ -1,20 +1,41 @@
+import type { OAuthProvider } from "../auth/id-tokens.js";
+
 export interface FileRef {
   userId: string;
   courseId: string;
   fileId: string;
 }
 
-/** How a person signs in. Kept apart from the profile, so reading a profile can never hand out a password hash. */
+/**
+ * How a person signs in. Kept apart from the profile, so reading a profile can never hand out a password hash.
+ * Every account has one, keyed by email, which is what keeps an email to one account however the account was made.
+ */
 export interface LoginRecord {
   /** Lowercase. */
   email: string;
   userId: string;
-  /** scrypt, with its settings and salt: never the password. */
-  passwordHash: string;
+  /** scrypt, with its settings and salt: never the password. Missing on an account made through `provider`. */
+  passwordHash?: string;
+  /** Set on an account made by signing in with Google or Microsoft. It has no password. */
+  provider?: OAuthProvider;
   /** Wrong passwords since the last good sign-in. */
   failedAttempts: number;
   /** While this is in the future, the account refuses sign-in. */
   lockedUntil?: string;
+  createdAt: string;
+}
+
+/**
+ * Links an account at Google or Microsoft to a user. Found by the provider's own id for the person (`sub`), never by
+ * email, so it keeps working when they change the email on their account there.
+ */
+export interface IdentityRecord {
+  provider: OAuthProvider;
+  /** The provider's `sub` for the person. */
+  subject: string;
+  userId: string;
+  /** Lowercase. The email when the account was made, kept for reference only. */
+  email: string;
   createdAt: string;
 }
 

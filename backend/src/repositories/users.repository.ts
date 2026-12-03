@@ -1,7 +1,7 @@
-import { GetCommand, TransactWriteCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, TransactWriteCommand, UpdateCommand, type TransactWriteCommandInput } from "@aws-sdk/lib-dynamodb";
 import type { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
-import type { LoginRecord, UserProfile } from "../models/items.js";
-import { loginPk, loginSk, profileSk, userPk } from "../models/keys.js";
+import type { IdentityRecord, LoginRecord, UserProfile } from "../models/items.js";
+import { identityPk, identitySk, loginPk, loginSk, profileSk, userPk } from "../models/keys.js";
 import { isConditionalCheckFailed } from "./dynamo-errors.js";
 import { stripKeys } from "./query-helpers.js";
 
@@ -17,6 +17,39 @@ export class UsersRepository {
    * Returns false if the email is taken, and throws if the user id is (which a ULID should never allow).
    */
   async createWithLogin(user: UserProfile, login: LoginRecord): Promise<boolean> {
+    return this.createTogether(user, [this.loginPut(login)]);
+  }
+
+  /**
+   * Creates a user who signs in with Google or Microsoft: the profile, a login with no password (which still keeps
+   * the email to one account) and the link to the provider, in one transaction.
+   * Returns false if the email or the link is taken, and throws if the user id is.
+   */
+  async createWithIdentity(user: UserProfile, login: LoginRecord, identity: IdentityRecord): Promise<boolean> {
+    return this.createTogether(user, [
+      this.loginPut(login),
+      {
+        Put: {
+          TableName: this.tableName,
+          Item: { PK: identityPk(identity.provider, identity.subject), SK: identitySk(), ...identity },
+          ConditionExpression: "attribute_not_exists(PK)",
+        },
+      },
+    ]);
+  }
+
+  private loginPut(login: LoginRecord) {
+    return {
+      Put: {
+        TableName: this.tableName,
+        Item: { PK: loginPk(login.email), SK: loginSk(), ...login },
+        ConditionExpression: "attribute_not_exists(PK)",
+      },
+    };
+  }
+
+  /** Writes the profile and the other items, each only if new. False if any of the others was taken. */
+  private async createTogether(user: UserProfile, others: { Put: Record<string, unknown> }[]): Promise<boolean> {
     try {
       await this.client.send(
         new TransactWriteCommand({
@@ -28,14 +61,8 @@ export class UsersRepository {
                 ConditionExpression: "attribute_not_exists(PK)",
               },
             },
-            {
-              Put: {
-                TableName: this.tableName,
-                Item: { PK: loginPk(login.email), SK: loginSk(), ...login },
-                ConditionExpression: "attribute_not_exists(PK)",
-              },
-            },
-          ],
+            ...others,
+          ] as NonNullable<TransactWriteCommandInput["TransactItems"]>,
         }),
       );
       return true;
@@ -45,7 +72,7 @@ export class UsersRepository {
         if (reasons[0]?.Code === "ConditionalCheckFailed") {
           throw new Error(`User id collision for ${user.userId}`);
         }
-        if (reasons[1]?.Code === "ConditionalCheckFailed") {
+        if (reasons.slice(1).some((reason) => reason?.Code === "ConditionalCheckFailed")) {
           return false;
         }
       }

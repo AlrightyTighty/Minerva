@@ -4,6 +4,13 @@ import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 import { S3Client } from "@aws-sdk/client-s3";
 import type { AppConfig } from "./config/types.js";
 import { AccessTokenService } from "./auth/access-tokens.js";
+import { createRemoteJWKSet } from "jose";
+import {
+  GOOGLE_JWKS_URL,
+  GoogleIdTokenVerifier,
+  MICROSOFT_JWKS_URL,
+  MicrosoftIdTokenVerifier,
+} from "./auth/id-tokens.js";
 import { ScryptPasswordHasher } from "./auth/password.js";
 import { generateEphemeralSigningKey } from "./auth/signing-key.js";
 import { CourseTools } from "./chat/tools.js";
@@ -18,6 +25,7 @@ import { createDynamoClient } from "./repositories/dynamo-client.js";
 import { AssignmentsRepository } from "./repositories/assignments.repository.js";
 import { CoursesRepository } from "./repositories/courses.repository.js";
 import { FilesRepository } from "./repositories/files.repository.js";
+import { IdentitiesRepository } from "./repositories/identities.repository.js";
 import { LoginsRepository } from "./repositories/logins.repository.js";
 import { RefreshTokensRepository } from "./repositories/refresh-tokens.repository.js";
 import { MessagesRepository } from "./repositories/messages.repository.js";
@@ -62,6 +70,18 @@ export function buildApp(config: AppConfig, signingKeyPem?: string): FastifyInst
   const auth = new AuthService({
     users: usersRepository,
     logins: new LoginsRepository(dynamoClient, tableName),
+    identities: new IdentitiesRepository(dynamoClient, tableName),
+    // the providers' public keys are fetched when first needed, cached, and fetched again when they rotate
+    idTokens: {
+      google: new GoogleIdTokenVerifier({
+        clientId: config.auth.oauth.googleClientId,
+        keys: createRemoteJWKSet(new URL(GOOGLE_JWKS_URL)),
+      }),
+      microsoft: new MicrosoftIdTokenVerifier({
+        clientId: config.auth.oauth.microsoftClientId,
+        keys: createRemoteJWKSet(new URL(MICROSOFT_JWKS_URL)),
+      }),
+    },
     refreshTokens: new RefreshTokensRepository(dynamoClient, tableName),
     hasher: new ScryptPasswordHasher(),
     tokens: accessTokens,

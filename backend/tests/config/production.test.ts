@@ -11,6 +11,8 @@ const deployed = {
   MATCH_MODEL_ID: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
   WORK_PLAN_MODEL_ID: "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
   JWT_KEY_SECRET_ARN: "arn:aws:secretsmanager:us-east-2:123456789012:secret:jwt-key-AbCdEf",
+  GOOGLE_CLIENT_ID: "951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com",
+  MICROSOFT_CLIENT_ID: "05bb9039-dc7a-44e7-a85f-74481d6eba4e",
 };
 
 describe("createProductionConfig", () => {
@@ -42,6 +44,15 @@ describe("createProductionConfig", () => {
     expect(auth.accessTokenTtlSeconds).toBe(900);
     expect(auth.issuer).toBe("minerva-api");
     expect(auth.audience).toBe("minerva-app");
+  });
+
+  it("takes the client ids that ID tokens from Google and Microsoft must be made for", () => {
+    const { auth } = createProductionConfig(deployed);
+
+    expect(auth.oauth).toEqual({
+      googleClientId: "951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com",
+      microsoftClientId: "05bb9039-dc7a-44e7-a85f-74481d6eba4e",
+    });
   });
 
   it("never points at a local DynamoDB", () => {

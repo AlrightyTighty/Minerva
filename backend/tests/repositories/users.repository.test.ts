@@ -29,6 +29,66 @@ const canceled = (...codes: string[]) =>
     CancellationReasons: codes.map((Code) => ({ Code })),
   });
 
+const oauthLogin = {
+  email: "ada@example.com",
+  userId: "u1",
+  provider: "google" as const,
+  failedAttempts: 0,
+  createdAt: "2026-10-26T00:00:00.000Z",
+};
+
+const identity = {
+  provider: "google" as const,
+  subject: "110169484474386276334",
+  userId: "u1",
+  email: "ada@example.com",
+  createdAt: "2026-10-26T00:00:00.000Z",
+};
+
+describe("UsersRepository.createWithIdentity", () => {
+  it("writes the profile, the login and the link to the provider in one transaction", async () => {
+    const send = vi.fn().mockResolvedValue({});
+
+    await expect(createRepository(send).createWithIdentity(user, oauthLogin, identity)).resolves.toBe(true);
+
+    expect(send).toHaveBeenCalledTimes(1);
+    const items = send.mock.calls[0][0].input.TransactItems;
+    expect(items.map((item: { Put: { Item: unknown } }) => item.Put.Item)).toEqual([
+      { PK: "USER#u1", SK: "PROFILE", ...user },
+      { PK: "EMAIL#ada@example.com", SK: "LOGIN", ...oauthLogin },
+      { PK: "IDENTITY#google#110169484474386276334", SK: "IDENTITY", ...identity },
+    ]);
+    for (const { Put } of items) {
+      expect(Put.TableName).toBe("table");
+      expect(Put.ConditionExpression).toBe("attribute_not_exists(PK)");
+    }
+  });
+
+  it("reports false when the email already has an account", async () => {
+    const send = vi.fn().mockRejectedValue(canceled("None", "ConditionalCheckFailed", "None"));
+
+    await expect(createRepository(send).createWithIdentity(user, oauthLogin, identity)).resolves.toBe(false);
+  });
+
+  it("reports false when the link to the provider already exists, as when the same person signs in twice at once", async () => {
+    const send = vi.fn().mockRejectedValue(canceled("None", "None", "ConditionalCheckFailed"));
+
+    await expect(createRepository(send).createWithIdentity(user, oauthLogin, identity)).resolves.toBe(false);
+  });
+
+  it("throws when the user id is already taken, which should never happen with ULIDs", async () => {
+    const send = vi.fn().mockRejectedValue(canceled("ConditionalCheckFailed", "None", "None"));
+
+    await expect(createRepository(send).createWithIdentity(user, oauthLogin, identity)).rejects.toThrow(/u1/);
+  });
+
+  it("rethrows other errors", async () => {
+    const send = vi.fn().mockRejectedValue(new Error("throttled"));
+
+    await expect(createRepository(send).createWithIdentity(user, oauthLogin, identity)).rejects.toThrow("throttled");
+  });
+});
+
 describe("UsersRepository.createWithLogin", () => {
   it("writes the profile and the login in one transaction, so there is never a user without a way to sign in", async () => {
     const send = vi.fn().mockResolvedValue({});

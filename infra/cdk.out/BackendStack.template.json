@@ -2610,7 +2610,7 @@
      "S3Bucket": {
       "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
      },
-     "S3Key": "e43c6aa83c28811c979569d496161498ff8d6ede4c45fbcd21f45400744b4fc9.zip"
+     "S3Key": "1b52eb052702ef59db4a6d8f06c098dc587d024f15307a0fd2c159c85d606b99.zip"
     },
     "Environment": {
      "Variables": {
@@ -2647,7 +2647,9 @@
       "WORK_PLAN_MODEL_ID": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
       "JWT_KEY_SECRET_ARN": {
        "Ref": "JwtKeySecret0D3F55AD"
-      }
+      },
+      "GOOGLE_CLIENT_ID": "951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com",
+      "MICROSOFT_CLIENT_ID": "05bb9039-dc7a-44e7-a85f-74481d6eba4e"
      }
     },
     "Handler": "index.handler",
@@ -2678,7 +2680,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "BackendStack/ApiFunction/Resource",
-    "aws:asset:path": "asset.e43c6aa83c28811c979569d496161498ff8d6ede4c45fbcd21f45400744b4fc9",
+    "aws:asset:path": "asset.1b52eb052702ef59db4a6d8f06c098dc587d024f15307a0fd2c159c85d606b99",
     "aws:asset:is-bundled": true,
     "aws:asset:property": "Code"
    }
@@ -3033,7 +3035,7 @@
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/+1Z60/jOBD/WzYfT9kcB9KtxLfyFNryuLba+4Aq5MTT1jSxs34UclX/9xvbcZPCAl3QsmwXCdRkPJ7Hb8b2jLOdbH/aSbY+kBv1MaPTjzlLk3lfk2waI+lqrnaS+Z7JpqAv5xHwTFalZoJHu1F/5+q0c9Y5PjyI4ijNRTa9MGnOsk6WgVLI8AfSgY+EzKDf70a7WhqIIwmFmJH8QiBrhVwUlJaiQl5itDiAHDScp9eQaeWnLOJ3xa+leBjvj/gy3AW7ZVZ9OzdsUmBOuCGVeNbOPWnWg1909jD2Qx41RCF1rw5kK3r91xaYS2HrGuYn4DrUUAD/Tq/e0uQA5x5RcOnytPkfLmJGimS+REc1EwOghNKWuN3L+WLoyBq3qMlA9EQOSPXCHiBbbd8342G1Lye/LWt+H9s30NNfwsgfSHYbrN88Yusm7iBEKVMA3cPjbh6VkvGMlSTHc1IYruuD0vPYCZ2sPmBxr6mVDEQ4LluakRhE3Rt1MJ/wnHFYjq3G4KHBZyh7nSnPxjCOCsLJGKgTycAFaoVWdWTN+wrYPo7JTxh9aXKetpF8Etvno/eeAG9w9D0o79C9tZz8MaPuXLehWMQ5KVJKkrk96EEWTCmMjR0+MtzFKT6cYUVwwmdiCvuCj9gYAzSqB+vYCn5EWG4kLN/7pt05F+TWSemMA4cELauOxnKjDL2IM+qeMq++Lwx23qekLBm3+jWRYwiZlRKdTfrsP2i07VkSsv7LOBU3DR1lZkZK7P2rpSGlkNrxn6A1tR9Ny0/SHGh4a0wJSRlHI5ZrkGrl7bB9t+BUo7ssU96lmlZKMWMWbZfoOcjWaAuMFdcXMa04KQRNk/nAmoZYlERqZnV9Brf+cDwgoavSPvbtOlPo5uMcmhUwEF02AwyMZKnRTbS+fc9Rp9lxLlKS9yETnBJZnXAKt24dM/t0FrSFxHOGL+LUUIyhSlwPbx9jtTODTAupXDp+cc++ubXTnFicBlSKbOpYPnNxg+EZg21+Lc8B0cQDFt7sBURBLDwXUtgbiEWsvqKCfwwYix4mIoJsh0EyQZdtsQ1NynKmqwHCIkxINgqEdgETVzoJFs6v/iHkWA8yQAz3l3vfwrvt+HHBiTGq74rxsRSmbFsQ7X56HOqfyOk8CEaHXeOKCwrXKjlzP2HDcNeYuLqbNLew94RoICxVF0N4xHK4IHpSkyeEU1wFIeUQPdak6UoMCrRSVq0VD3zGpOC2dXlwf8F9wqACXEQ2ZnCLEeQkPxXU5BBuQ6K89rCekaFjISMe+dsQfzfKmd8weBviyXqR2xBnN8eTtRfcxoVwiIXLFbY3tpjp2J/YFYp4yveMq9DcK7pgZVmpylUoSzc11pwDX4c1NxGHK3Mun5i0LPjrurhV5RtbaynI0FXl+yqZzPvuHaXiAZ9J1i5VPWsfC0A+/kJy82QN6NR4gYuYlGxMNNyQCr1Hjk7JXD1AS8G4tgbbDi/qHR6fnJ91utHQ+jIiJseiX8NYkpYlmAC5qM6dccripidSaG1j00MdXVawEMdmZM9IpZuhuvaqTYkPnEibAN/0Ha1vEoMw3rCvfC/BIlmMWUbyE3qn3VqX7oxqpMd9jXFxJgXSPcfWd9kHxEqM0W+XNuHj0DA+BT0R1JWdKxk10br0YzWB3YuHCJGokXihBGemnxBjbX5bBWN9T9Ng8EiCuAEv4/yOdSsiCK+CaeH7r73tq0n+EiAkirMBl+G+Udg6LI2K7nxaa3Pf4b2wnR0F6boStyPYaGCk4rY0f7lOJLZHuMjty7nRpcFFZMvq5Fr9Odv+O/lrK9n6cK0Y+1hvdUnP//4PTl+bgVggAAA="
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/+1ZW0/cOhD+LfVj5eZU8FBp35ZLEeoCe3ZXPQ8rhBx7CAbHTu3JQk6U/17ZiTdZKJS2akspEmhjz3gu30zsGWcr2Xq3nbx9xa7dGy6u3iiZJvUcGb+i7Nqd1W47qXdKfgW4rAlobqsCpdFkRObbZ0fj4/HB/h6hJFWGX03LVEk+5hycIyPymlAC+txYDvP5hIzQlkCJhdysmJoaJXlFRkSAQ2sqQgkr0eyBAoST9BI4unZJQ18U/yrFp3T3XK/Dncsb6dUPc8MnhdtOAsklLev4jjTvwR+6+pS2pBa1ZU3SMAwge9GPHw7AXAt7rGHtgjkyhBz0N3r1lBZHOHeYg2XI0/7/tKGS5Um9Rsf1CyOgTIiBuNGybk7DNCLjFwszMwrIaNkKu2faa/u2Ffer/fHpp2XN32P7M/T0jzDyJ06HDbbdPKh3c1kT5lyZg9ipyKgmhZWay4KpMeem1NgdlC2PXzDm3QH7mjSdkoWJx+VA88JMo6g71ADzoVZSw5q2GYP7iN+h7Ncs+W4MKcmZZhmIIFJCCNTGXDW2He8vwPZhTH4D9UeT82iI5Fex/X70XhLgCVJfgvIC3VPLyZ9DDee6D0VDFctTwZLaH/Rgc+mcNNqT35c6xInur0DjoV6ZK9g1+lxmy5qcd8Qutka/Z1KVFtbjeTnsnHN2E6SMs8hhAW01RoS8iL1IMOqOslb93JSWwxErCqm9fmQ2g5hZKUN+MZf/Q69tx09Jnf0ntTDX/fyu0by0FnRo11tDCmMx8B8i5J0ffcvPUgUijnpTYlJSci4VgnUbo/3h3UJQDWgld61L3VxhzUp6tEOiK7AD6gCMDdcbKirNciPSpF5405Y1KZhF6XV9gPD+aZZHJLAq/OPcv2fOWHyYA2UOCzORKxgjWpmW2Efry/ccXZodKJMyNQdutGC2OtQCbsJ7LP3TcdQWEy8Y3tC0FBmgS0IP7x+p214BR2NdSMeP4bltbv2yILahKQhr+FVg+aDNtQKRgW9+Pc8eQ9YCFkf+AiJnHp6pNf4GoqHuk0vqf0soPXoWEHQgg5VGrNtiH5pUKonVQuZgyphsApiYACLYIMHD+al9iDk2Aw5yBbvrva9p3Q78DVUmc0k9MdmBNWUxtICM3j0M9W/kDB5Eo+OucaaNgEuXHIefuGGEa0y0VZ/mHvaZMT2EhZsYfvVeKpgyvOimL5gWCmxMuVL7fIxpuhGDHHJjq8EbD3olrdG+dbl3f6EkLbVQUmc+ZnCDYDVTR0aUCuJtCFGdh90KbgTEjHjg75n4+6yc+QuD90w8eVzknomzz8eTR79wzzSQp9RtnzHnfEkz9j80lIsuqWdlqNPCcMp86aC9VBfqlLWbyKRatNVYfx+xv7Fm+ZVF67K/q44HtX7pKy4H3AK6truyST0P42Xtj3lu5bBgbVnnaKXOPjJVfrUSDGpagQ1lhcwYwjWrknoGDseFDFWBKIzU6A32fR6Z7R8cnhyPJ+TU+3LOSoWHGiGzbGCJgEKZ6iQY5zxueGENoo/NjCFMZC5jHHvKTmkd9qSuAutMoXtBpE+AL/rOCtknBpO6Z9/4arIwE5NJztShuNV0PXY+GNVLp3NkGQST4tQdxx7vchsQL5HOoE2b+InolB4BXhgRis+NjLpALFpaNyHvxMPESHRI/KCEYGa7gE6tuamisW1n02PwQIIEQivj5JZ1GyKYrqJp8Suwv/PrptqrgJgowYamobulQ5OvjSK3PrANuW/xTn1/J8CG3iTsCD4aUmd0KK29YmeW5YBg/eCkxKLEhvriOrl0/6y2tpKtt8nbV5dOyjfdVpfM2t/Plo+98F4gAAA="
    },
    "Metadata": {
     "aws:cdk:path": "BackendStack/CDKMetadata/Default"

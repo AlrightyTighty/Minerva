@@ -18,6 +18,12 @@ export const localConfig: AppConfig = {
     issuer: "minerva-api",
     audience: "minerva-app",
     accessTokenTtlSeconds: 15 * 60,
+    // the same app registrations as production, so a token from the iOS app works against a local API too
+    oauth: {
+      googleClientId:
+        process.env.GOOGLE_CLIENT_ID ?? "951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com",
+      microsoftClientId: process.env.MICROSOFT_CLIENT_ID ?? "05bb9039-dc7a-44e7-a85f-74481d6eba4e",
+    },
   },
   bedrock: {
     knowledgeBaseId: process.env.KNOWLEDGE_BASE_ID ?? "",

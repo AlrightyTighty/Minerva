@@ -39,6 +39,7 @@ export function buildTestApp(): { app: FastifyInstance; services: MockedServices
       refresh: vi.fn(),
       logout: vi.fn(),
       changePassword: vi.fn(),
+      oauthSignIn: vi.fn(),
     },
     users: {
       updateProfile: vi.fn(),

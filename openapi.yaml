@@ -20,10 +20,12 @@ info:
 
     ## Authentication
 
-    A student signs up or signs in with an **email and password**, and gets two tokens:
+    A student signs up or signs in with an **email and password**, or with **Google or Microsoft** (see "Signing in
+    with Google or Microsoft"), and gets two tokens:
 
     - An **access token**, sent as `Authorization: Bearer <accessToken>` on every request except `GET /health` and
-      the sign-in endpoints under `/auth` (`register`, `login`, `refresh`, `logout`). It lasts **15 minutes**
+      the sign-in endpoints under `/auth` (`register`, `login`, `oauth/google`, `oauth/microsoft`, `refresh`,
+      `logout`). It lasts **15 minutes**
       (`expiresIn` is in seconds). Treat it as an opaque string: it is a JWT, but nothing in it is for the client.
     - A **refresh token**, which lasts **30 days** and is used only to get a new pair of tokens from
       `POST /auth/refresh`. Store it securely (the iOS Keychain), never in logs or user defaults, and never send it
@@ -31,8 +33,8 @@ info:
 
     **Keeping a session going**
 
-    1. Sign up with `POST /auth/register` or sign in with `POST /auth/login`. Both return `user`, `accessToken`,
-       `refreshToken` and `expiresIn`.
+    1. Sign up with `POST /auth/register`, sign in with `POST /auth/login`, or do either with
+       `POST /auth/oauth/{provider}`. All return `user`, `accessToken`, `refreshToken` and `expiresIn`.
     2. When any request returns `401`, call `POST /auth/refresh` with the refresh token, then **retry the original
        request once** with the new access token. Refreshing a little before `expiresIn` runs out also works.
     3. **Always replace both tokens with the new pair.** Each refresh token works **once**: the response has a new
@@ -66,10 +68,37 @@ info:
       A correct password clears the count. Wrong current passwords on `change-password` count too.
     - Show the wait to the student rather than retrying automatically.
 
-    **Emails** are treated as case-insensitive and are stored lowercase. They are not verified. Registering an email
-    that already has an account returns `409`.
+    **Emails** are treated as case-insensitive and are stored lowercase. An email belongs to **one account**, however
+    that account was made. Registering an email that already has an account returns `409`, with `signInWith` saying
+    how that account signs in (`password`, `google` or `microsoft`), so the app can point the student there.
 
-    There is no sign-in with Google, Microsoft or Apple yet.
+    **Signing in with Google or Microsoft**
+
+    1. The app signs the student in with the provider's iOS SDK (Google Sign-In, or MSAL for Microsoft), asking for
+       the scopes `openid email profile`, and gets an **ID token**.
+       - Google: iOS client id `951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com`.
+       - Microsoft: client id `05bb9039-dc7a-44e7-a85f-74481d6eba4e`, authority
+         `https://login.microsoftonline.com/common`, redirect `msauth.com.joshuanovak.Minerva://auth`. Personal and
+         work or school accounts both work.
+    2. It sends the ID token to `POST /auth/oauth/google` or `POST /auth/oauth/microsoft`. Send it straight away:
+       ID tokens expire within about an hour. Never send the provider's access token, which is a different thing.
+    3. The response is a session like any other: `201` if this made a new account, `200` if the student had one.
+       From here on the session works exactly like a password one (refresh, logout).
+
+    - The first sign-in **makes the account**, and needs a first and last name. They are taken from the ID token
+      when it has them. Microsoft tokens often do not, so send `firstName` and `lastName` from the app as well when
+      you have them (the provider SDKs usually give a name). A new account with no name anywhere is a `400`.
+    - An account is found by the provider's own id for the student, so changing the email on their Google or
+      Microsoft account later does not matter.
+    - If the email already has an account made another way, the result is `409` with `signInWith` (`password`, or
+      the other provider). **Accounts are never linked**: the student signs in the way they first did.
+    - The provider must vouch for the email. If it does not (a Google email that is not verified, or a work account
+      whose directory has not verified the email's domain), the result is `400`
+      `Your account with this provider has no verified email`.
+    - An account made this way has **no password**: `POST /auth/login` refuses it like a wrong password, and
+      `POST /auth/change-password` returns `403`.
+
+    There is no sign-in with Apple.
 
     ## Study preferences
 
@@ -296,10 +325,10 @@ info:
     | Status | When |
     | --- | --- |
     | `400` | The request is invalid: a bad body or query, or a rule was broken (for example an unsupported file type). |
-    | `401` | The access token is missing, invalid or expired (refresh it, see "Authentication"). On the `/auth` endpoints: wrong email or password, or a refresh token that cannot be used. The message never says which part was wrong. |
-    | `403` | `POST /auth/change-password` only: the current password is wrong. |
+    | `401` | The access token is missing, invalid or expired (refresh it, see "Authentication"). On the `/auth` endpoints: wrong email or password, a refresh token that cannot be used, or an ID token from Google or Microsoft that cannot be trusted. The message never says which part was wrong. |
+    | `403` | `POST /auth/change-password` only: the current password is wrong, or the account signs in with Google or Microsoft and has no password. |
     | `404` | The thing does not exist, **or belongs to another user**. The two are deliberately not distinguished. |
-    | `409` | `POST /auth/register` only: the email already has an account. |
+    | `409` | `POST /auth/register` and `POST /auth/oauth/{provider}` only: the email already has an account. `signInWith` says how that account signs in. |
     | `429` | Either the account is locked after too many wrong passwords (`/auth/login`, `/auth/change-password`: has `Retry-After` and `retryAfterSeconds`), or the rate limit was hit (`{"message":"Too Many Requests"}`). Back off and retry. |
     | `500` | Unexpected server error (`{"message":"Internal server error"}`). |
     | `502` | `POST /courses/match` and `POST /work-plans` only: the AI could not do the job. Retry later. |
@@ -389,13 +418,64 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
         "409":
-          description: The email already has an account.
+          $ref: "#/components/responses/EmailTaken"
+
+  /auth/oauth/{provider}:
+    post:
+      tags: [Auth]
+      summary: Sign in, or sign up, with Google or Microsoft
+      description: |
+        Needs no token. Send the ID token the provider's iOS SDK returned. Makes the account the first time, and signs
+        in to it after that. See "Signing in with Google or Microsoft" in the API description.
+      security: []
+      operationId: oauthSignIn
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [google, microsoft]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OAuthSignInRequest"
+      responses:
+        "200":
+          description: Signed in to the account this Google or Microsoft account made earlier.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "201":
+          description: A new account was made, and the student is signed in to it.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSession"
+        "400":
+          description: |
+            The request is invalid, or a new account cannot be made. The messages a student can act on are
+            `Your account with this provider has no verified email` and
+            `First name must be between 1 and 100 characters` (or last name: no name in the token or the request).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: The ID token cannot be trusted (forged, expired, or made for another app). Sign in with the provider again.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
               example:
-                message: An account with this email already exists
+                message: Invalid ID token
+        "404":
+          description: The provider is not one of `google` and `microsoft`.
+        "409":
+          $ref: "#/components/responses/EmailTaken"
 
   /auth/login:
     post:
@@ -521,8 +601,9 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           description: |
-            The current password is wrong. This is a `403` and not a `401`, so a client does not take it for an expired
-            session and try to refresh.
+            The current password is wrong, or the account signs in with Google or Microsoft and has no password
+            (`This account signs in with Google, so it has no password to change.`). This is a `403` and not a `401`,
+            so a client does not take it for an expired session and try to refresh.
           content:
             application/json:
               schema:
@@ -1379,6 +1460,24 @@ components:
         type: string
 
   responses:
+    EmailTaken:
+      description: |
+        The email already has an account. `signInWith` says how that account signs in, so the app can offer the right
+        way in. Accounts are never linked.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [message, signInWith]
+            properties:
+              message:
+                type: string
+              signInWith:
+                type: string
+                enum: [password, google, microsoft]
+          example:
+            message: An account with this email already exists. Sign in with your password.
+            signInWith: password
     BadRequest:
       description: The request is invalid.
       content:
@@ -1460,6 +1559,27 @@ components:
           type: string
           minLength: 1
           maxLength: 100
+
+    OAuthSignInRequest:
+      type: object
+      required: [idToken]
+      additionalProperties: false
+      properties:
+        idToken:
+          type: string
+          minLength: 1
+          maxLength: 16384
+          description: The ID token (a JWT) from the provider's SDK. Not its access token.
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Used only when a new account is made and the ID token has no first name.
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Used only when a new account is made and the ID token has no last name.
 
     LoginRequest:
       type: object

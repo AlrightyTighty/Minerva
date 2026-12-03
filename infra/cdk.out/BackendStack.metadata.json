@@ -3,8 +3,8 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -98,9 +98,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:129:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:129:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -113,9 +113,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:170:26)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:170:26)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -128,9 +128,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:173:25)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:173:25)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -234,9 +234,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:221:27)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:221:27)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -249,9 +249,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:247:24)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:247:24)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -264,9 +264,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:271:24)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:271:24)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -581,9 +581,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:434:27)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:434:27)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -676,6 +676,14 @@
       "data": {}
     },
     {
+      "type": "aws:cdk:analytics:method",
+      "data": {}
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {}
+    },
+    {
       "type": "aws:cdk:analytics:construct",
       "data": {
         "entry": "*",
@@ -717,9 +725,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:503:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:506:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -732,9 +740,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:504:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:507:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -747,9 +755,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:505:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:508:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -762,9 +770,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:506:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:509:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -777,9 +785,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:507:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:510:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -792,9 +800,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:508:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:511:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -807,9 +815,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:509:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:512:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -822,9 +830,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:510:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:513:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -837,9 +845,9 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:511:5)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:514:5)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -879,9 +887,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:86:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:86:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     },
@@ -915,9 +923,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.addEventNotification in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:367:20)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:367:20)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -957,9 +965,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:90:29)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:90:29)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     },
@@ -993,9 +1001,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:94:29)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:94:29)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     },
@@ -1029,9 +1037,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:98:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:98:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     },
@@ -1065,9 +1073,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Table2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:102:27)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:102:27)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1087,9 +1095,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Role2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:188:31)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:188:31)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1157,9 +1165,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Queue2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:297:23)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:297:23)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1173,9 +1181,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Queue2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:301:25)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:301:25)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1189,10 +1197,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new LogGroup2 in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:341:17)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:347:32)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:341:17)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:347:32)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1286,10 +1294,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:347:32)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:347:32)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1352,9 +1360,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.addEventNotification in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:367:20)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:367:20)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)"
       ]
     }
   ],
@@ -1367,10 +1375,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new LogGroup2 in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:341:17)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:373:33)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:341:17)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:373:33)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1480,10 +1488,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:373:33)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:373:33)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1497,9 +1505,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Rule2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:399:31)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:399:31)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1513,9 +1521,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.<anonymous> in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:409:23)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:409:23)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1529,10 +1537,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new LogGroup2 in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:341:17)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:413:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:341:17)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:413:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1618,10 +1626,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:413:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:413:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1653,9 +1661,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Secret2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:439:26)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:439:26)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1669,10 +1677,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new LogGroup2 in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:341:17)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:447:25)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:341:17)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:447:25)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1790,10 +1798,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:447:25)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:447:25)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1807,9 +1815,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:485:21)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:488:21)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1867,9 +1875,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:485:21)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:488:21)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1915,8 +1923,8 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:86:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:86:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)"
       ]
     },
     {
@@ -1980,9 +1988,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.addEventNotification in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:367:20)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:367:20)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -1996,8 +2004,8 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:90:29)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:90:29)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)"
       ]
     },
     {
@@ -2029,8 +2037,8 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:94:29)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:94:29)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)"
       ]
     },
     {
@@ -2062,8 +2070,8 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:98:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:98:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)"
       ]
     },
     {
@@ -2095,9 +2103,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.<anonymous> in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:196:23)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:196:23)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)"
       ]
     }
   ],
@@ -2110,10 +2118,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:347:32)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:347:32)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2203,10 +2211,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:347:32)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)"
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:347:32)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)"
       ]
     }
   ],
@@ -2219,7 +2227,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.addEventNotification in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:367:20)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:367:20)"
       ]
     }
   ],
@@ -2232,10 +2240,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:373:33)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:373:33)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2341,10 +2349,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:413:28)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:413:28)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2426,9 +2434,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...NodejsFunction.addEventSource in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:420:20)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:420:20)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -2442,10 +2450,10 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new NodejsFunction in aws-cdk-lib...",
-        "pipelineFunction (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:329:26)",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:447:25)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "pipelineFunction (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:329:26)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:447:25)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2559,9 +2567,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:485:21)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:488:21)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2575,9 +2583,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new RestApi2 in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:485:21)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:488:21)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2627,7 +2635,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.addEventNotification in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:367:20)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:367:20)"
       ]
     }
   ],
@@ -2679,8 +2687,8 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...PropertyInjectable.grantRead in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:463:18)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:466:18)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)"
       ]
     }
   ],
@@ -2693,9 +2701,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addMethod in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:500:18)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:503:18)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2709,9 +2717,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addMethod in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:500:18)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:503:18)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals..."
       ]
     }
@@ -2725,9 +2733,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addMethod in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:500:18)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:503:18)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -2741,9 +2749,9 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addProxy in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:501:18)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:11:1)",
-        "<anonymous> (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/bin/infra.ts:26:2)",
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:504:18)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:11:1)",
+        "<anonymous> (/home/alrightytighty/Projects/Minerva/infra/bin/infra.ts:26:2)",
         "...node internals, tsx..."
       ]
     }
@@ -2794,7 +2802,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...RootResource.addProxy in aws-cdk-lib...",
-        "new BackendStack (/Users/joshuanovak/School/Ubiq/Minerva/Source/Minerva/infra/lib/infra-stack.ts:501:18)"
+        "new BackendStack (/home/alrightytighty/Projects/Minerva/infra/lib/infra-stack.ts:504:18)"
       ]
     }
   ]

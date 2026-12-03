@@ -17,6 +17,8 @@ import {
   loginPk,
   loginSk,
   refreshSk,
+  identityPk,
+  identitySk,
 } from "../../src/models/keys.js";
 
 const ref = { userId: "u1", courseId: "c1", fileId: "f1" };
@@ -40,6 +42,16 @@ describe("dynamo keys", () => {
     // the service lowercases emails first, and the key refuses anything that has not been
     expect(() => loginPk("Ada@Example.com")).toThrow();
     expect(() => loginPk("")).toThrow();
+  });
+
+  it("keys a link to Google or Microsoft by the provider and its id for the person, so each is unique per provider", () => {
+    expect(identityPk("google", "110169484474386276334")).toBe("IDENTITY#google#110169484474386276334");
+    expect(identityPk("microsoft", "AAAAAAAAAAAAAAAAAAAAAIkzqFVrSaSaFHy782bbtaQ")).toBe(
+      "IDENTITY#microsoft#AAAAAAAAAAAAAAAAAAAAAIkzqFVrSaSaFHy782bbtaQ",
+    );
+    expect(identitySk()).toBe("IDENTITY");
+    expect(() => identityPk("google", "a#b")).toThrow();
+    expect(() => identityPk("google", "")).toThrow();
   });
 
   it("keys a work plan under the user, with no course since a plan spans courses", () => {

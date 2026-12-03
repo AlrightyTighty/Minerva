@@ -24,6 +24,14 @@ export interface AppConfig {
     audience: string;
     /** How long an access token lasts. Short, since it cannot be revoked. */
     accessTokenTtlSeconds: number;
+    /**
+     * The client ids this app is registered under at Google and Microsoft. An ID token made for any other app is
+     * refused. Not secrets: they are in every token, and the iOS app carries them too.
+     */
+    oauth: {
+      googleClientId: string;
+      microsoftClientId: string;
+    };
   };
   bedrock: {
     knowledgeBaseId: string;

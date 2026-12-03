@@ -1,7 +1,9 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { AccessTokenSigner } from "../auth/access-tokens.js";
+import type { IdTokenVerifier, OAuthProvider } from "../auth/id-tokens.js";
 import type { PasswordHasher } from "../auth/password.js";
-import type { LoginRecord, RefreshTokenRecord, UserProfile } from "../models/items.js";
+import type { IdentityRecord, LoginRecord, RefreshTokenRecord, UserProfile } from "../models/items.js";
+import type { IdentitiesRepository } from "../repositories/identities.repository.js";
 import type { LoginsRepository } from "../repositories/logins.repository.js";
 import type { RefreshTokensRepository } from "../repositories/refresh-tokens.repository.js";
 import type { UsersRepository } from "../repositories/users.repository.js";
@@ -22,9 +24,24 @@ const TTL_GRACE_SECONDS = 7 * 24 * 3600;
 
 export class InvalidAuthRequestError extends Error {}
 
+/** How an account signs in, as a person would read it. */
+const SIGN_IN_NAMES: Record<OAuthProvider, string> = { google: "Google", microsoft: "Microsoft" };
+
+/** How the account that already has the email signs in: with a password, or with a provider. */
+export type SignInMethod = "password" | OAuthProvider;
+
+/** The email already has an account. Says how that account signs in, so the client can send the person there. */
 export class EmailTakenError extends Error {
-  constructor() {
-    super("An account with this email already exists");
+  constructor(readonly signInWith: SignInMethod = "password") {
+    const how = signInWith === "password" ? "your password" : SIGN_IN_NAMES[signInWith];
+    super(`An account with this email already exists. Sign in with ${how}.`);
+  }
+}
+
+/** The account was made with Google or Microsoft, so there is no password to change. */
+export class NoPasswordError extends Error {
+  constructor(readonly provider: OAuthProvider) {
+    super(`This account signs in with ${SIGN_IN_NAMES[provider]}, so it has no password to change.`);
   }
 }
 
@@ -68,9 +85,20 @@ export interface RegisterInput {
   lastName: string;
 }
 
+export interface OAuthSignInInput {
+  provider: OAuthProvider;
+  idToken: string;
+  /** Used only for a new account, and only when the token has no name of its own. */
+  firstName?: string;
+  lastName?: string;
+}
+
 export interface AuthServiceDeps {
-  users: Pick<UsersRepository, "createWithLogin" | "get">;
+  users: Pick<UsersRepository, "createWithLogin" | "createWithIdentity" | "get">;
   logins: Pick<LoginsRepository, "get" | "recordFailure" | "lock" | "clearFailures" | "setPasswordHash">;
+  identities: Pick<IdentitiesRepository, "get">;
+  /** Checks each provider's ID tokens. */
+  idTokens: Record<OAuthProvider, IdTokenVerifier>;
   refreshTokens: Pick<RefreshTokensRepository, "create" | "get" | "markUsed" | "revoke" | "listByUser">;
   hasher: PasswordHasher;
   tokens: AccessTokenSigner;
@@ -145,9 +173,75 @@ export class AuthService {
       createdAt,
     };
     if (!(await users.createWithLogin(user, login))) {
-      throw new EmailTakenError();
+      throw await this.emailTaken(email);
     }
     return { user, tokens: await this.startSession(user.userId) };
+  }
+
+  /**
+   * Signs in with an ID token from Google or Microsoft, making an account the first time. An account is found by the
+   * provider's id for the person, never by email, and is never linked to one that already has the email: that is a
+   * 409 telling the person how to sign in instead.
+   */
+  async oauthSignIn(input: OAuthSignInInput): Promise<{ user: UserProfile; tokens: SessionTokens; created: boolean }> {
+    const { users, logins, idTokens, newId, now } = this.deps;
+
+    const identity = await idTokens[input.provider].verify(input.idToken);
+
+    const returning = await this.signInLinked(identity.provider, identity.subject);
+    if (returning) {
+      return returning;
+    }
+
+    const email = normalizeEmail(identity.email);
+    if (await logins.get(email)) {
+      throw await this.emailTaken(email);
+    }
+
+    const firstName = checkName(identity.firstName ?? input.firstName ?? "", "First name");
+    const lastName = checkName(identity.lastName ?? input.lastName ?? "", "Last name");
+
+    const createdAt = now().toISOString();
+    const user: UserProfile = { userId: newId(), email, firstName, lastName, studyPreferences: null, createdAt };
+    const login: LoginRecord = { email, userId: user.userId, provider: identity.provider, failedAttempts: 0, createdAt };
+    const link: IdentityRecord = {
+      provider: identity.provider,
+      subject: identity.subject,
+      userId: user.userId,
+      email,
+      createdAt,
+    };
+    if (!(await users.createWithIdentity(user, login, link))) {
+      // another sign-in got there first: the same person tapping twice, or someone else taking the email
+      const raced = await this.signInLinked(identity.provider, identity.subject);
+      if (raced) {
+        return raced;
+      }
+      throw await this.emailTaken(email);
+    }
+    return { user, tokens: await this.startSession(user.userId), created: true };
+  }
+
+  /** Signs in the account linked to this provider id, if there is one. */
+  private async signInLinked(
+    provider: OAuthProvider,
+    subject: string,
+  ): Promise<{ user: UserProfile; tokens: SessionTokens; created: false } | undefined> {
+    const link = await this.deps.identities.get(provider, subject);
+    if (!link) {
+      return undefined;
+    }
+    const user = await this.deps.users.get(link.userId);
+    if (!user) {
+      throw new InvalidCredentialsError();
+    }
+    return { user, tokens: await this.startSession(user.userId), created: false };
+  }
+
+  /** The 409 for an email that has an account, saying how that account signs in. */
+  private async emailTaken(email: string): Promise<EmailTakenError> {
+    const login = await this.deps.logins.get(email);
+    return new EmailTakenError(login?.provider ?? "password");
   }
 
   async login(input: { email: string; password: string }): Promise<{ user: UserProfile; tokens: SessionTokens }> {
@@ -155,8 +249,9 @@ export class AuthService {
     const email = normalizeEmail(input.email);
 
     const login = await logins.get(email);
-    if (!login) {
-      // the same work as for a real account, so the response time does not say whether the email has one
+    if (!login?.passwordHash) {
+      // no account, or one made with Google or Microsoft that has no password. The same work as for a real
+      // password, so the response time says neither, and no failure is counted, so nobody can be locked out by it
       await hasher.verify(input.password, await this.fakeHash());
       throw new InvalidCredentialsError();
     }
@@ -219,6 +314,9 @@ export class AuthService {
     const login = user ? await logins.get(user.email) : undefined;
     if (!user || !login) {
       throw new InvalidCredentialsError();
+    }
+    if (!login.passwordHash) {
+      throw login.provider ? new NoPasswordError(login.provider) : new InvalidCredentialsError();
     }
     await this.checkNotLocked(login);
 

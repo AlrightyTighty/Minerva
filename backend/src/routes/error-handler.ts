@@ -12,7 +12,9 @@ import {
   InvalidAuthRequestError,
   InvalidCredentialsError,
   InvalidRefreshTokenError,
+  NoPasswordError,
 } from "../services/auth.service.js";
+import { InvalidIdTokenError, UnverifiedEmailError } from "../auth/id-tokens.js";
 import { InvalidProfileError } from "../services/users.service.js";
 import { InvalidWorkPlanError, WorkPlanNotFoundError, WorkPlanUnavailableError } from "../services/work-plans.service.js";
 import { UnauthorizedError } from "./auth.js";
@@ -25,15 +27,20 @@ export function apiErrorHandler(error: FastifyError, request: FastifyRequest, re
   }
   // wrong credentials, and a refresh token that cannot be used, are 401 for sign-in. These come only from the open
   // /auth endpoints, so a client that gets one knows to send the person back to the sign-in screen.
-  if (error instanceof InvalidCredentialsError || error instanceof InvalidRefreshTokenError) {
+  if (
+    error instanceof InvalidCredentialsError ||
+    error instanceof InvalidRefreshTokenError ||
+    error instanceof InvalidIdTokenError
+  ) {
     return reply.status(401).send({ message: error.message });
   }
-  if (error instanceof IncorrectPasswordError) {
+  if (error instanceof IncorrectPasswordError || error instanceof NoPasswordError) {
     // not 401, which a client would take for an expired session and try to refresh
     return reply.status(403).send({ message: error.message });
   }
   if (error instanceof EmailTakenError) {
-    return reply.status(409).send({ message: error.message });
+    // says how the existing account signs in, so the client can offer the right button
+    return reply.status(409).send({ message: error.message, signInWith: error.signInWith });
   }
   if (error instanceof AccountLockedError) {
     return reply
@@ -57,7 +64,8 @@ export function apiErrorHandler(error: FastifyError, request: FastifyRequest, re
     error instanceof InvalidAssignmentError ||
     error instanceof InvalidProfileError ||
     error instanceof InvalidWorkPlanError ||
-    error instanceof InvalidAuthRequestError
+    error instanceof InvalidAuthRequestError ||
+    error instanceof UnverifiedEmailError
   ) {
     return reply.status(400).send({ message: error.message });
   }

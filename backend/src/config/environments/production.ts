@@ -30,6 +30,10 @@ export function createProductionConfig(env: NodeJS.ProcessEnv = process.env): Ap
       issuer: "minerva-api",
       audience: "minerva-app",
       accessTokenTtlSeconds: 15 * 60,
+      oauth: {
+        googleClientId: requireEnv(env, "GOOGLE_CLIENT_ID"),
+        microsoftClientId: requireEnv(env, "MICROSOFT_CLIENT_ID"),
+      },
     },
     bedrock: {
       knowledgeBaseId: requireEnv(env, "KNOWLEDGE_BASE_ID"),

@@ -1,4 +1,5 @@
 import type { FastifyInstance } from "fastify";
+import type { OAuthProvider } from "../auth/id-tokens.js";
 import {
   PASSWORD_MAX_CHARS,
   type AuthService,
@@ -15,6 +16,9 @@ const NAME = { type: "string", minLength: 1, maxLength: 100 };
 // the length rules for a new password are the service's. This only stops absurdly long ones, which are costly to hash.
 const PASSWORD = { type: "string", maxLength: PASSWORD_MAX_CHARS };
 const REFRESH_TOKEN = { type: "string", minLength: 1, maxLength: 1024 };
+// real ID tokens are 1-2 KB. This only stops absurd ones
+const ID_TOKEN = { type: "string", minLength: 1, maxLength: 16 * 1024 };
+const OAUTH_PROVIDERS: OAuthProvider[] = ["google", "microsoft"];
 
 /** The endpoints that sign someone in. They are open because they are how a person gets a token. */
 export async function publicAuthRoutes(app: FastifyInstance, opts: AuthRoutesOptions): Promise<void> {
@@ -55,6 +59,27 @@ export async function publicAuthRoutes(app: FastifyInstance, opts: AuthRoutesOpt
       return { user: toUserResponse(user), ...tokens };
     },
   );
+
+  // one route per provider, so any other provider is simply not found
+  for (const provider of OAUTH_PROVIDERS) {
+    app.post<{ Body: { idToken: string; firstName?: string; lastName?: string } }>(
+      `/auth/oauth/${provider}`,
+      {
+        schema: {
+          body: {
+            type: "object",
+            required: ["idToken"],
+            additionalProperties: false,
+            properties: { idToken: ID_TOKEN, firstName: NAME, lastName: NAME },
+          },
+        },
+      },
+      async (request, reply) => {
+        const { user, tokens, created } = await authService.oauthSignIn({ ...request.body, provider });
+        return reply.status(created ? 201 : 200).send({ user: toUserResponse(user), ...tokens });
+      },
+    );
+  }
 
   app.post<{ Body: { refreshToken: string } }>(
     "/auth/refresh",

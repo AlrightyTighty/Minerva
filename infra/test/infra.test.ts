@@ -425,6 +425,14 @@ describe('iam', () => {
     }
   });
 
+  test('the API gets the client ids that Google and Microsoft ID tokens must be made for', () => {
+    const { resource } = functionByLogicalPrefix('ApiFunction');
+    expect(resource.Properties.Environment.Variables).toMatchObject({
+      GOOGLE_CLIENT_ID: '951212059205-bd3vg171kgug4ephnndqph72doghimlr.apps.googleusercontent.com',
+      MICROSOFT_CLIENT_ID: '05bb9039-dc7a-44e7-a85f-74481d6eba4e',
+    });
+  });
+
   // Anthropic models are sold through AWS Marketplace, and Bedrock checks the caller's subscriptions when it invokes one
   test.each(['ApiFunction', 'PostProcessFunction'])(
     '%s calls Bedrock models, so it can view Marketplace subscriptions',

@@ -1,3 +1,4 @@
+import type { OAuthProvider } from "../auth/id-tokens.js";
 import type { FileRef } from "./items.js";
 
 // DynamoDB keys. Type-first sort keys, so each access pattern is a single begins_with query:
@@ -27,6 +28,12 @@ export const loginPk = (email: string) => {
   return `EMAIL#${email}`;
 };
 export const loginSk = () => "LOGIN";
+
+// A link to Google or Microsoft is keyed by the provider's own id for the person, so the same person always finds the
+// same account, whatever their email is now.
+export const identityPk = (provider: OAuthProvider, subject: string) =>
+  `IDENTITY#${assertKeyId(provider)}#${assertKeyId(subject)}`;
+export const identitySk = () => "IDENTITY";
 
 export const REFRESH_PREFIX = "REFRESH#";
 export const refreshSk = (tokenId: string) => `${REFRESH_PREFIX}${assertKeyId(tokenId)}`;
