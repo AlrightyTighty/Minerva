@@ -20,7 +20,7 @@ enum Defaults {
 
     static func clearAll() {
         let keys = [
-            "minerva.localOwner", "minerva.courseMeta", "minerva.personalItems", "minerva.canvasIds",
+            "minerva.localOwner", "minerva.oauthProvider", "minerva.courseMeta", "minerva.personalItems", "minerva.canvasIds",
             "minerva.setupDone", "minerva.savedPrefs", "minerva.generalCourseId",
         ]
         keys.forEach { UserDefaults.standard.removeObject(forKey: $0) }

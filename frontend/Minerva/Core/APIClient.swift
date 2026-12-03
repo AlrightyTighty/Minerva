@@ -10,9 +10,13 @@ struct APIError: LocalizedError {
     let message: String
     /// Set on a `429` from a locked account: how long until it can be tried again.
     var retryAfterSeconds: Int?
+    /// Set on a `409` for a taken email: how the existing account signs in (`password`, `google` or `microsoft`).
+    var signInWith: String?
 
     var errorDescription: String? { message }
     var isUnauthorized: Bool { status == 401 }
+    /// A new Google or Microsoft account had no name in its ID token or in the request.
+    var isMissingName: Bool { status == 400 && message.contains("name must be between") }
 }
 
 enum APIConfig {
@@ -151,6 +155,7 @@ final class APIClient {
         struct Body: Decodable {
             let message: String?
             let retryAfterSeconds: Int?
+            let signInWith: String?
         }
         let parsed = try? JSONDecoder().decode(Body.self, from: body)
         if http.statusCode == 429 {
@@ -160,7 +165,7 @@ final class APIClient {
             }
             throw APIError(status: 429, message: "Too many requests. Wait a moment and try again.")
         }
-        throw APIError(status: http.statusCode, message: parsed?.message ?? "Something went wrong (\(http.statusCode)).")
+        throw APIError(status: http.statusCode, message: parsed?.message ?? "Something went wrong (\(http.statusCode)).", signInWith: parsed?.signInWith)
     }
 
     private static func waitText(_ seconds: Int) -> String {
@@ -211,6 +216,19 @@ final class APIClient {
 
     func login(email: String, password: String) async throws -> AuthSession {
         let session: AuthSession = try await request("POST", "/auth/login", body: LoginBody(email: email, password: password), authenticated: false)
+        store(session.tokens)
+        return session
+    }
+
+    /// Signs in with Google or Microsoft, making the account the first time.
+    func oauthSignIn(_ credential: OAuthCredential) async throws -> AuthSession {
+        // The API rejects empty names and ones over 100 characters, so leave those out.
+        func name(_ value: String?) -> String? {
+            let trimmed = String((value ?? "").trimmed.prefix(100))
+            return trimmed.isEmpty ? nil : trimmed
+        }
+        let body = OAuthSignInBody(idToken: credential.idToken, firstName: name(credential.firstName), lastName: name(credential.lastName))
+        let session: AuthSession = try await request("POST", "/auth/oauth/\(credential.provider.rawValue)", body: body, authenticated: false)
         store(session.tokens)
         return session
     }

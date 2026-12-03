@@ -255,6 +255,12 @@ struct RegisterBody: Encodable {
     let lastName: String
 }
 
+struct OAuthSignInBody: Encodable {
+    let idToken: String
+    var firstName: String?
+    var lastName: String?
+}
+
 struct LoginBody: Encodable {
     let email: String
     let password: String

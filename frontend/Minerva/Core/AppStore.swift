@@ -25,6 +25,10 @@ final class AppStore {
 
     private(set) var isSignedIn: Bool
 
+    /// The provider this session was started with, or `nil` for email and password. Only a password account
+    /// has a password to change, and the API doesn't say which kind an account is, so it is remembered here.
+    private(set) var oauthProvider = UserDefaults.standard.string(forKey: AppStore.providerKey).flatMap(OAuthProvider.init)
+
     /// Called whenever the session ends, whether the student signed out or the server ended it.
     var onSignedOut: (() -> Void)?
 
@@ -49,6 +53,7 @@ final class AppStore {
     }
 
     private static let ownerKey = "minerva.localOwner"
+    private static let providerKey = "minerva.oauthProvider"
 
     // MARK: Session
 
@@ -58,14 +63,25 @@ final class AppStore {
 
     func signIn(email: String, password: String) async throws {
         begin(try await api.login(email: email, password: password))
+        await skipSetupIfDone()
+    }
+
+    func signIn(with credential: OAuthCredential) async throws {
+        begin(try await api.oauthSignIn(credential), provider: credential.provider)
+        await skipSetupIfDone()
+    }
+
+    private func skipSetupIfDone() async {
         // An account that already has courses has been through setup, on this device or another.
         if let existing = try? await api.listCourses(), !existing.isEmpty { completeSetup() }
     }
 
     /// Starts using a new session. Data kept on the device belongs to whoever used it last, so another account never sees it.
-    private func begin(_ session: AuthSession) {
+    private func begin(_ session: AuthSession, provider: OAuthProvider? = nil) {
         if UserDefaults.standard.string(forKey: Self.ownerKey) != session.user.userId { wipeLocalData() }
         UserDefaults.standard.set(session.user.userId, forKey: Self.ownerKey)
+        UserDefaults.standard.set(provider?.rawValue, forKey: Self.providerKey)
+        oauthProvider = provider
         user = session.user
         hasLoaded = true
         isSignedIn = true
@@ -90,6 +106,7 @@ final class AppStore {
 
     private func wipeLocalData() {
         Defaults.clearAll()
+        oauthProvider = nil
         user = nil
         courses = []
         assignments = []

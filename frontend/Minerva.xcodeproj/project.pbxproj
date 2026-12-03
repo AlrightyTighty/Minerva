@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		7A00000000000000000000C1 /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = 7A00000000000000000000B1 /* Markdown */; };
 		7A00000000000000000000C2 /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = 7A00000000000000000000B2 /* SwiftMath */; };
+		7A00000000000000000000C3 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 7A00000000000000000000B3 /* GoogleSignIn */; };
+		7A00000000000000000000C4 /* MSAL in Frameworks */ = {isa = PBXBuildFile; productRef = 7A00000000000000000000B4 /* MSAL */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +32,8 @@
 			files = (
 				7A00000000000000000000C1 /* Markdown in Frameworks */,
 				7A00000000000000000000C2 /* SwiftMath in Frameworks */,
+				7A00000000000000000000C3 /* GoogleSignIn in Frameworks */,
+				7A00000000000000000000C4 /* MSAL in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -74,6 +78,8 @@
 			packageProductDependencies = (
 				7A00000000000000000000B1 /* Markdown */,
 				7A00000000000000000000B2 /* SwiftMath */,
+				7A00000000000000000000B3 /* GoogleSignIn */,
+				7A00000000000000000000B4 /* MSAL */,
 			);
 			productName = Minerva;
 			productReference = 4CBE14A3306ECAE100D4B7B1 /* Minerva.app */;
@@ -106,6 +112,8 @@
 			packageReferences = (
 				7A00000000000000000000A1 /* XCRemoteSwiftPackageReference "swift-markdown" */,
 				7A00000000000000000000A2 /* XCRemoteSwiftPackageReference "SwiftMath" */,
+				7A00000000000000000000A3 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				7A00000000000000000000A4 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4CBE14A4306ECAE100D4B7B1 /* Products */;
@@ -264,11 +272,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Minerva.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KS6UTYB77U;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -296,11 +306,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Minerva.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KS6UTYB77U;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -363,6 +375,22 @@
 				minimumVersion = 1.7.3;
 			};
 		};
+		7A00000000000000000000A3 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
+		7A00000000000000000000A4 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AzureAD/microsoft-authentication-library-for-objc.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.19.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -375,6 +403,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7A00000000000000000000A2 /* XCRemoteSwiftPackageReference "SwiftMath" */;
 			productName = SwiftMath;
+		};
+		7A00000000000000000000B3 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A00000000000000000000A3 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		7A00000000000000000000B4 /* MSAL */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A00000000000000000000A4 /* XCRemoteSwiftPackageReference "microsoft-authentication-library-for-objc" */;
+			productName = MSAL;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

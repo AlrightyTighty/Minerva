@@ -22,6 +22,7 @@ struct WelcomeView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var isWorking = false
+    @State private var isSigningInWithPassword = false
     @State private var errorMessage: String?
     @State private var showCreateAccount = false
 
@@ -65,10 +66,16 @@ struct WelcomeView: View {
                     Button {
                         signIn()
                     } label: {
-                        if isWorking { ProgressView().tint(Color.onBrand) } else { Text("Sign in") }
+                        if isSigningInWithPassword { ProgressView().tint(Color.onBrand) } else { Text("Sign in") }
                     }
                     .buttonStyle(.primary)
                     .disabled(!canSubmit)
+
+                    Text("or")
+                        .font(.footnote)
+                        .foregroundStyle(Color.subtleText)
+                        .frame(maxWidth: .infinity)
+                    OAuthButtons(isWorking: $isWorking, errorMessage: $errorMessage)
                 }
                 .padding(.top, 32)
 
@@ -91,6 +98,7 @@ struct WelcomeView: View {
 
     private func signIn() {
         isWorking = true
+        isSigningInWithPassword = true
         errorMessage = nil
         Task {
             do {
@@ -99,6 +107,7 @@ struct WelcomeView: View {
                 errorMessage = error.localizedDescription
             }
             isWorking = false
+            isSigningInWithPassword = false
         }
     }
 }
@@ -112,6 +121,7 @@ private struct CreateAccountSheet: View {
     @State private var password = ""
     @State private var isWorking = false
     @State private var errorMessage: String?
+    @State private var emailTaken = false
 
     init(email: String) {
         _email = State(initialValue: email)
@@ -164,6 +174,10 @@ private struct CreateAccountSheet: View {
                             .font(.footnote).foregroundStyle(Color.subtleText)
                     }
                     if let errorMessage { ErrorBanner(message: errorMessage) }
+                    if emailTaken {
+                        // Every way of signing in is on the screen underneath.
+                        Button("Go to sign in") { dismiss() }.buttonStyle(.soft)
+                    }
                     Button {
                         submit()
                     } label: {
@@ -186,11 +200,13 @@ private struct CreateAccountSheet: View {
     private func submit() {
         isWorking = true
         errorMessage = nil
+        emailTaken = false
         Task {
             do {
                 try await store.signUp(firstName: firstName.trimmed, lastName: lastName.trimmed, email: email.trimmed, password: password)
             } catch {
                 errorMessage = error.localizedDescription
+                emailTaken = (error as? APIError)?.signInWith != nil
             }
             isWorking = false
         }

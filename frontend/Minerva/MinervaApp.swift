@@ -36,6 +36,7 @@ struct MinervaApp: App {
                 .environment(plans)
                 .environment(router)
                 .tint(.brand)
+                .onOpenURL { OAuthSignIn.handle($0) }
         }
     }
 }

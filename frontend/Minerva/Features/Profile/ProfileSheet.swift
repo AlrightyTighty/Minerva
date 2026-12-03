@@ -38,8 +38,13 @@ struct ProfileSheet: View {
                     coursesSection
 
                     VStack(spacing: 12) {
-                        Button("Change password") { showChangePassword = true }
-                            .buttonStyle(.secondary)
+                        if let provider = store.oauthProvider {
+                            Text("You sign in with \(provider.name).")
+                                .font(.footnote).foregroundStyle(Color.subtleText)
+                        } else {
+                            Button("Change password") { showChangePassword = true }
+                                .buttonStyle(.secondary)
+                        }
                         Button("Sign out", role: .destructive) { confirmSignOut = true }
                             .buttonStyle(.secondary)
                     }
@@ -57,7 +62,11 @@ struct ProfileSheet: View {
             .confirmationDialog("Sign out of Minerva?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Sign out", role: .destructive) { store.signOut() }
             } message: {
-                Text("You'll need your email and password to get back in. There's no way to reset a forgotten password yet.")
+                if let provider = store.oauthProvider {
+                    Text("Sign in with \(provider.name) to get back in.")
+                } else {
+                    Text("You'll need your email and password to get back in. There's no way to reset a forgotten password yet.")
+                }
             }
             .onAppear {
                 guard !didLoad else { return }
