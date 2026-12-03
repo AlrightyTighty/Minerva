@@ -30,6 +30,7 @@ export class CoursesRepository {
     }
   }
 
+  /** Undefined for a course that is missing or soft-deleted. */
   async get(userId: string, courseId: string): Promise<Course | undefined> {
     const result = await this.client.send(
       new GetCommand({
@@ -37,7 +38,10 @@ export class CoursesRepository {
         Key: { PK: userPk(userId), SK: courseSk(courseId) },
       }),
     );
-    return result.Item ? stripKeys<Course>(result.Item) : undefined;
+    if (!result.Item || result.Item.deletedAt) {
+      return undefined;
+    }
+    return stripKeys<Course>(result.Item);
   }
 
   /** Sets deletedAt. Returns false if the course does not exist. */
@@ -61,8 +65,9 @@ export class CoursesRepository {
     }
   }
 
-  /** Every course of the user, including soft-deleted ones. */
+  /** The user's courses, without soft-deleted ones. */
   async listByUser(userId: string): Promise<Course[]> {
-    return queryByPrefix<Course>(this.client, this.tableName, userPk(userId), COURSE_PREFIX);
+    const courses = await queryByPrefix<Course>(this.client, this.tableName, userPk(userId), COURSE_PREFIX);
+    return courses.filter((course) => !course.deletedAt);
   }
 }

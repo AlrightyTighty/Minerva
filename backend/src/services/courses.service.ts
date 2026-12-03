@@ -30,14 +30,13 @@ export class CoursesService {
   }
 
   async listCourses(userId: string): Promise<Course[]> {
-    const courses = await this.deps.courses.listByUser(userId);
-    return courses.filter((course) => !course.deletedAt);
+    return this.deps.courses.listByUser(userId);
   }
 
-  /** A course that is missing, belongs to someone else (the key includes the user) or is soft-deleted is "not found". */
+  /** A course that is missing, belongs to someone else (the key includes the user) or is soft-deleted is "not found". The repository returns none of those. */
   async getCourse(userId: string, courseId: string): Promise<Course> {
     const course = await this.deps.courses.get(userId, courseId);
-    if (!course || course.deletedAt) {
+    if (!course) {
       throw new CourseNotFoundError(courseId);
     }
     return course;

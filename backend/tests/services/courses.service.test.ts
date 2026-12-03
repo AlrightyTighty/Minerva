@@ -33,13 +33,9 @@ describe("CoursesService", () => {
     expect(courses.create).toHaveBeenCalledWith(created);
   });
 
-  it("lists only the user's courses that are not deleted", async () => {
+  it("lists the user's courses", async () => {
     const { service, courses } = build();
-    courses.listByUser.mockResolvedValue([
-      course(),
-      course({ courseId: "c2", deletedAt: "2026-10-20T00:00:00.000Z" }),
-      course({ courseId: "c3" }),
-    ]);
+    courses.listByUser.mockResolvedValue([course(), course({ courseId: "c3" })]);
 
     const result = await service.listCourses("u1");
 
@@ -60,12 +56,5 @@ describe("CoursesService", () => {
     courses.get.mockResolvedValue(undefined);
 
     await expect(service.getCourse("u1", "c9")).rejects.toThrow(CourseNotFoundError);
-  });
-
-  it("treats a soft-deleted course as not found", async () => {
-    const { service, courses } = build();
-    courses.get.mockResolvedValue(course({ deletedAt: "2026-10-20T00:00:00.000Z" }));
-
-    await expect(service.getCourse("u1", "c1")).rejects.toThrow(CourseNotFoundError);
   });
 });

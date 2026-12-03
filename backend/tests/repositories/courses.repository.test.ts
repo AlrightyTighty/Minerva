@@ -75,3 +75,24 @@ describe("CoursesRepository.softDelete", () => {
     await expect(createRepository(vi.fn().mockRejectedValue(err)).softDelete("u1", "c9", "t")).resolves.toBe(false);
   });
 });
+
+describe("CoursesRepository reads of soft-deleted courses", () => {
+  const item = (courseId: string, extra: object = {}) => ({ PK: "USER#u1", SK: `COURSE#${courseId}`, ...course, courseId, ...extra });
+
+  it("does not return a deleted course by id", async () => {
+    const send = vi.fn().mockResolvedValue({ Item: item("c1", { deletedAt: "t" }) });
+
+    await expect(createRepository(send).get("u1", "c1")).resolves.toBeUndefined();
+  });
+
+  it("leaves deleted courses out of the list, on every page", async () => {
+    const send = vi
+      .fn()
+      .mockResolvedValueOnce({ Items: [item("c1", { deletedAt: "t" })], LastEvaluatedKey: { PK: "USER#u1" } })
+      .mockResolvedValueOnce({ Items: [item("c2"), item("c3", { deletedAt: "t" })] });
+
+    const result = await createRepository(send).listByUser("u1");
+
+    expect(result.map((c) => c.courseId)).toEqual(["c2"]);
+  });
+});
