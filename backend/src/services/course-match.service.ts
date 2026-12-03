@@ -17,16 +17,16 @@ export class CourseMatchService {
   constructor(private readonly deps: CourseMatchServiceDeps) {}
 
   /**
-   * Matches names from a calendar to the user's own courses, one result per name, in order.
+   * Works out which of the user's courses each calendar item belongs to, one result per item name, in order.
    * The AI only ever sees the user's courses, and an id it returns that is not one of them counts as no match.
    */
-  async matchCourses(userId: string, courseNames: string[]): Promise<CourseMatch[]> {
-    if (courseNames.length === 0) {
+  async matchItems(userId: string, itemNames: string[]): Promise<CourseMatch[]> {
+    if (itemNames.length === 0) {
       return [];
     }
 
     const courses = await this.deps.courses.listCourses(userId);
-    const distinct = [...new Set(courseNames.map((name) => name.trim()).filter((name) => name !== ""))];
+    const distinct = [...new Set(itemNames.map((name) => name.trim()).filter((name) => name !== ""))];
 
     let answers = new Map<string, string>();
     if (courses.length > 0 && distinct.length > 0) {
@@ -35,7 +35,7 @@ export class CourseMatchService {
       try {
         matches = await this.deps.matcher.match({
           courses: courses.map(({ courseId, name }) => ({ courseId, name })),
-          courseNames: distinct,
+          itemNames: distinct,
         });
       } catch (err) {
         console.error(JSON.stringify({ job: "course-match", error: err instanceof Error ? err.message : String(err) }));
@@ -43,11 +43,11 @@ export class CourseMatchService {
       }
       answers = new Map(
         matches.flatMap((match) =>
-          match.courseId !== null && known.has(match.courseId) ? [[match.courseName.trim(), match.courseId] as const] : [],
+          match.courseId !== null && known.has(match.courseId) ? [[match.itemName.trim(), match.courseId] as const] : [],
         ),
       );
     }
 
-    return courseNames.map((courseName) => ({ courseName, courseId: answers.get(courseName.trim()) ?? null }));
+    return itemNames.map((itemName) => ({ itemName, courseId: answers.get(itemName.trim()) ?? null }));
   }
 }

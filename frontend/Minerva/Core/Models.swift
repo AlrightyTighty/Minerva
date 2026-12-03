@@ -179,7 +179,7 @@ struct Message: Codable, Identifiable, Hashable {
 }
 
 struct CourseMatch: Codable {
-    let courseName: String
+    let itemName: String
     let courseId: String?
 }
 
@@ -319,7 +319,7 @@ struct SendMessageBody: Encodable {
 }
 
 struct MatchCoursesBody: Encodable {
-    let courseNames: [String]
+    let itemNames: [String]
 }
 
 struct CreateWorkPlanBody: Encodable {
