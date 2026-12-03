@@ -61,6 +61,11 @@ export function createStreamingHandler(app: FastifyInstance, runtime: AwsLambdaR
       statusCode: response.statusCode,
       headers: flattenHeaders(response.headers),
     });
+    // The runtime sends the status and headers with the first write. A response with no body (a 204) never writes,
+    // and API Gateway answers "Internal server error" in its place, so write nothing, explicitly.
+    if (response.statusCode === 204) {
+      out.write("");
+    }
     await pipeline(response.stream(), out);
   };
 }

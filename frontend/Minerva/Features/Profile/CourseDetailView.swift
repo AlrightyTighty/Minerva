@@ -11,8 +11,9 @@ import UniformTypeIdentifiers
 struct CourseDetailView: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
-    @Environment(\.dismiss) private var dismiss
     let courseId: String
+    /// Takes this screen off the navigation stack.
+    let close: () -> Void
 
     private enum Slot { case syllabus, materials }
 
@@ -69,6 +70,10 @@ struct CourseDetailView: View {
         .navigationTitle("Course")
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await load() }
+        // Also covers the course disappearing some other way, such as a refresh after it was deleted elsewhere.
+        .onChange(of: store.course(courseId) == nil, initial: true) { _, gone in
+            if gone { close() }
+        }
         // Reloads when an upload starts, finishes or is removed.
         .task(id: store.jobs(for: courseId).map { "\($0.id) \($0.isFinished)" }) { await load() }
         .fileImporter(
@@ -135,6 +140,8 @@ struct CourseDetailView: View {
     }
 
     private func load() async {
+        // Deleting also clears the course's uploads, which would otherwise trigger a reload that fails.
+        guard !isDeleting, store.course(courseId) != nil else { return }
         do {
             let loaded = try await store.api.listFiles(courseId: courseId)
             files = loaded.sorted { $0.createdAt < $1.createdAt }
@@ -168,7 +175,7 @@ struct CourseDetailView: View {
                 try await store.deleteCourse(courseId)
                 // A chat of this course may be open underneath.
                 router.chatPath = []
-                dismiss()
+                close()
             } catch {
                 errorMessage = error.localizedDescription
                 isDeleting = false

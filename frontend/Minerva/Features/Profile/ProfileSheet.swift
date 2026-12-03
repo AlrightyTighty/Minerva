@@ -21,12 +21,14 @@ struct ProfileSheet: View {
     @State private var showCanvasCourses = false
     @State private var showChangePassword = false
     @State private var confirmSignOut = false
+    /// The course screens pushed on the profile. Held here so one can be closed when its course is deleted.
+    @State private var path: [ItemRef] = []
 
     private var trimmed: String { preferences.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var isDirty: Bool { trimmed != loadedPreferences }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -57,6 +59,10 @@ struct ProfileSheet: View {
                 .padding(20)
             }
             .scrollDismissesKeyboard(.interactively)
+            // Declared here and not on the row, which goes away when its course is deleted.
+            .navigationDestination(for: ItemRef.self) { course in
+                CourseDetailView(courseId: course.id) { path.removeAll { $0 == course } }
+            }
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -126,9 +132,7 @@ struct ProfileSheet: View {
             if !store.pickableCourses.isEmpty {
                 RowGroup {
                     ForEach(store.pickableCourses) { course in
-                        NavigationLink {
-                            CourseDetailView(courseId: course.courseId)
-                        } label: {
+                        NavigationLink(value: ItemRef(id: course.courseId)) {
                             HStack(spacing: 12) {
                                 Badge(text: store.initials(course.courseId), size: 40)
                                 VStack(alignment: .leading, spacing: 2) {

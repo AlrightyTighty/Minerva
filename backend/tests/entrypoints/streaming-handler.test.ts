@@ -219,3 +219,32 @@ describe("createStreamingHandler", () => {
     });
   });
 });
+
+describe("createStreamingHandler with a response that has no body", () => {
+  // Like the Lambda runtime, which sends the status and headers only when something is first written
+  it("still writes, so the status reaches API Gateway", async () => {
+    const app = Fastify();
+    app.delete("/things/:id", async (_request, reply) => reply.status(204).send());
+    const stream = new FakeResponseStream();
+    let preludeSent = false;
+    const runtime = {
+      HttpResponseStream: {
+        from: (out: Writable) => {
+          const write = out.write.bind(out);
+          out.write = ((...args: Parameters<typeof write>) => {
+            preludeSent = true;
+            return write(...args);
+          }) as typeof out.write;
+          return out;
+        },
+      },
+    };
+
+    const handler = createStreamingHandler(app, runtime as never);
+    await handler(event({ httpMethod: "DELETE", path: "/things/1" }) as never, stream as never, {} as never);
+
+    expect(preludeSent).toBe(true);
+    expect(stream.body).toBe("");
+    expect(stream.ended).toBe(true);
+  });
+});

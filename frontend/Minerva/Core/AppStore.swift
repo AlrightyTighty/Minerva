@@ -223,8 +223,8 @@ final class AppStore {
         uploadJobs.removeAll { $0.courseId == courseId }
         courseMeta[courseId] = nil
         saveMeta()
-        // Work plans may have been built around its assignments.
-        await onAssignmentCompletionChanged?()
+        // Work plans may have been built around its assignments. Not waited for, so the screen can close now.
+        Task { await onAssignmentCompletionChanged?() }
     }
 
     /// The course that holds chats and uploads that aren't about a specific course.
