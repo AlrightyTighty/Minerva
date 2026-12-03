@@ -133,3 +133,58 @@ describe("IngestService check", () => {
     expect(knowledgeBase.getIngestionJob).not.toHaveBeenCalled();
   });
 });
+
+describe("IngestService remove", () => {
+  const removal = { kind: "remove" as const, files: [ref1] };
+
+  function buildRemoval(stored: Partial<CourseFile> = {}) {
+    const files = {
+      get: vi.fn().mockResolvedValue({
+        ...ref1,
+        docType: "syllabus",
+        status: "ready",
+        deletedAt: "t",
+        kbPrefix: "kb-source/u1/c1/f1/",
+        ...stored,
+      }),
+    };
+    const knowledgeBase = { startIngestion: vi.fn().mockResolvedValue({ started: true, jobId: "job-1" }) };
+    const queue = { send: vi.fn() };
+    const objects = { putText: vi.fn() };
+    const service = new IngestService({ files, knowledgeBase, queue, objects, kbSourceBucket: "kb-bucket" } as never);
+    return { service, knowledgeBase, queue, objects };
+  }
+
+  it("marks the file's search source as deleted, then syncs the index", async () => {
+    const { service, objects, knowledgeBase, queue } = buildRemoval();
+
+    await service.handleBatch([removal]);
+
+    const [bucket, key, body] = objects.putText.mock.calls[0];
+    expect([bucket, key]).toEqual(["kb-bucket", "kb-source/u1/c1/f1/part-01.md.metadata.json"]);
+    expect(JSON.parse(body).metadataAttributes).toMatchObject({ file_id: "f1", deleted: true });
+    expect(knowledgeBase.startIngestion).toHaveBeenCalledTimes(1);
+    expect(queue.send).not.toHaveBeenCalled();
+  });
+
+  it("tries again later when another job is running, since that one may have missed the change", async () => {
+    const { service, knowledgeBase, queue } = buildRemoval();
+    knowledgeBase.startIngestion.mockResolvedValue({ started: false });
+
+    await service.handleBatch([removal]);
+
+    expect(queue.send).toHaveBeenCalledWith(removal, BUSY_RETRY_DELAY_SECONDS);
+  });
+
+  it.each([
+    ["is not deleted", { deletedAt: undefined }],
+    ["never reached the search index", { kbPrefix: undefined }],
+  ])("does nothing for a file that %s", async (_label, stored) => {
+    const { service, objects, knowledgeBase } = buildRemoval(stored);
+
+    await service.handleBatch([removal]);
+
+    expect(objects.putText).not.toHaveBeenCalled();
+    expect(knowledgeBase.startIngestion).not.toHaveBeenCalled();
+  });
+});

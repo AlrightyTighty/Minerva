@@ -372,3 +372,30 @@ describe("describe", () => {
     ).resolves.toBe('Searching course materials for "greedy algorithms"…');
   });
 });
+
+describe("search_course_materials after a file is deleted", () => {
+  const call = { name: "search_course_materials", input: { query: "late policy" } };
+
+  it("leaves out passages from a deleted file, even before the index has caught up", async () => {
+    const { tools, search } = build([file("f1", { deletedAt: "t" }), file("f2")]);
+    search.retrieve.mockResolvedValue([
+      { text: "old policy", score: 0.9, fileId: "f1" },
+      { text: "new policy", score: 0.8, fileId: "f2" },
+    ]);
+
+    const result = await tools.execute(context(), call);
+
+    expect(result.text).toContain("new policy");
+    expect(result.text).not.toContain("old policy");
+    expect(result.summary).toContain("1 result");
+  });
+
+  it("reports no results when every passage is from a deleted file", async () => {
+    const { tools, search } = build([file("f1", { deletedAt: "t" })]);
+    search.retrieve.mockResolvedValue([{ text: "old policy", score: 0.9, fileId: "f1" }]);
+
+    const result = await tools.execute(context(), call);
+
+    expect(result.text).toBe("No results found for that query.");
+  });
+});

@@ -199,3 +199,15 @@ describe("StartParseService", () => {
     expect(hashes.release).not.toHaveBeenCalled();
   });
 });
+
+describe("StartParseService with a file deleted before its upload arrived", () => {
+  it("does not start a billed parse", async () => {
+    const files = { get: vi.fn().mockResolvedValue({ ...ref, status: "uploaded", deletedAt: "t" }), transition: vi.fn() };
+    const parser = { start: vi.fn() };
+    const service = new StartParseService({ files, parser, rawBucket: "raw-bucket" } as never);
+
+    await expect(service.handleUpload("raw/u1/c1/f1/original.pdf")).resolves.toBe("deleted");
+    expect(files.transition).not.toHaveBeenCalled();
+    expect(parser.start).not.toHaveBeenCalled();
+  });
+});

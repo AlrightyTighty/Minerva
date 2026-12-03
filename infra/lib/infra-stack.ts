@@ -421,7 +421,9 @@ export class BackendStack extends cdk.Stack {
       batchSize: 10,
       maxBatchingWindow: cdk.Duration.seconds(30),
     }))
-    // re-queues its own delayed "check" and "start" messages
+    // rewrites a deleted file's metadata sidecar so search leaves it out. Put only, and only on sidecars
+    kbSourceBucket.grantPut(ingestFunction, "kb-source/*.metadata.json")
+    // re-queues its own delayed "check", "start" and "remove" messages
     ingestQueue.grantSendMessages(ingestFunction)
     ingestFunction.addToRolePolicy(new PolicyStatement({
       actions: ["bedrock:StartIngestionJob", "bedrock:GetIngestionJob", "bedrock:ListIngestionJobs"],
@@ -462,6 +464,9 @@ export class BackendStack extends cdk.Stack {
         MICROSOFT_CLIENT_ID: '05bb9039-dc7a-44e7-a85f-74481d6eba4e',
       },
     })
+    // deleting a file hands the search index cleanup to the ingest lambda
+    ingestQueue.grantSendMessages(apiFunction)
+    apiFunction.addEnvironment("INGEST_QUEUE_URL", ingestQueue.queueUrl)
     // the only reader of the key. It can read that one secret and cannot change it.
     jwtKeySecret.grantRead(apiFunction)
     databaseTable.grantReadWriteData(apiFunction)

@@ -11,6 +11,7 @@ import type { ProcessedHashesRepository } from "../repositories/processed-hashes
 export type StartParseOutcome =
   | "ignored"
   | "missing-file"
+  | "deleted"
   | "duplicate-event"
   | "unsupported"
   | "stored"
@@ -47,6 +48,9 @@ export class StartParseService {
     const file = await files.get(ref);
     if (!file) {
       return "missing-file";
+    }
+    if (file.deletedAt) {
+      return "deleted";
     }
     // S3 can deliver an event twice, and any status other than "uploaded" means this upload was already handled
     if (file.status !== "uploaded") {

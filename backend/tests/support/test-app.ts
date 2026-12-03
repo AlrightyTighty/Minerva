@@ -55,6 +55,7 @@ export function buildTestApp(): { app: FastifyInstance; services: MockedServices
       listFiles: vi.fn(),
       getFile: vi.fn(),
       getDownloadUrl: vi.fn(),
+      deleteFile: vi.fn(),
     },
     assignments: {
       createAssignment: vi.fn(),

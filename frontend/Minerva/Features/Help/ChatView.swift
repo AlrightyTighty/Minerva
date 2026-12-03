@@ -59,8 +59,14 @@ final class ChatViewModel {
         }
     }
 
-    func removePending(_ job: UploadJob) {
+    /// An attachment is uploaded to the course as soon as it's picked, so removing it deletes it there too.
+    func removePending(_ job: UploadJob, store: AppStore) {
         pending.removeAll { $0.id == job.id }
+        Task {
+            // One still being registered has no id yet, so wait until the upload settles.
+            if !job.canRemove { try? await store.waitUntilFinished(job) }
+            await store.remove(job)
+        }
     }
 
     // MARK: Sending
@@ -239,7 +245,7 @@ struct ChatView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         ForEach(model.pending) { job in
-                            PendingAttachment(job: job) { model.removePending(job) }
+                            PendingAttachment(job: job) { model.removePending(job, store: store) }
                         }
                     }
                 }

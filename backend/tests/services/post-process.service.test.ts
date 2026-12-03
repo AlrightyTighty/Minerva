@@ -288,3 +288,28 @@ describe("BDA output helpers", () => {
     expect(sidecar.metadataAttributes).toMatchObject({ doc_type: "textbook", deleted: false });
   });
 });
+
+describe("PostProcessService with a file deleted while it was parsing", () => {
+  it("keeps the processed copy for reuse but never puts the file in the search index", async () => {
+    const files = { get: vi.fn().mockResolvedValue(file({ deletedAt: "t" })), transition: vi.fn() };
+    const objects = { getText: vi.fn().mockResolvedValue(MARKDOWN), putText: vi.fn() };
+    const queue = { send: vi.fn() };
+    const service = new PostProcessService({
+      files,
+      objects,
+      queue,
+      processedBucket: "processed-bucket",
+      kbSourceBucket: "kb-bucket",
+    } as never);
+
+    await service.handle({
+      source: "minerva.start-parse",
+      "detail-type": "Reuse Processed Markdown",
+      detail: { ref: { userId: "u1", courseId: "c1", fileId: "f1" }, sourceMarkdownKey: "processed/u9/c9/f9/full.md" },
+    });
+
+    expect(objects.putText.mock.calls.map(([bucket]) => bucket)).toEqual(["processed-bucket"]);
+    expect(files.transition).not.toHaveBeenCalled();
+    expect(queue.send).not.toHaveBeenCalled();
+  });
+});

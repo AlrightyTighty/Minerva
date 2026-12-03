@@ -24,6 +24,9 @@ export function createProductionConfig(env: NodeJS.ProcessEnv = process.env): Ap
       rawBucket: requireEnv(env, "RAW_BUCKET"),
       processedBucket: requireEnv(env, "PROCESSED_BUCKET"),
     },
+    sqs: {
+      ingestQueueUrl: requireEnv(env, "INGEST_QUEUE_URL"),
+    },
     auth: {
       // the secret's ARN, never the key: the key is read from Secrets Manager when the API starts
       jwtKeySecretArn: requireEnv(env, "JWT_KEY_SECRET_ARN"),

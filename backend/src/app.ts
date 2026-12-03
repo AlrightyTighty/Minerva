@@ -2,6 +2,7 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { BedrockAgentRuntimeClient } from "@aws-sdk/client-bedrock-agent-runtime";
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 import { S3Client } from "@aws-sdk/client-s3";
+import { SQSClient } from "@aws-sdk/client-sqs";
 import type { AppConfig } from "./config/types.js";
 import { AccessTokenService } from "./auth/access-tokens.js";
 import { createRemoteJWKSet } from "jose";
@@ -18,6 +19,7 @@ import { BedrockChatModel } from "./clients/chat-model.js";
 import { BedrockCourseMatcher } from "./clients/course-matcher.js";
 import { BedrockCourseSearch } from "./clients/course-search.js";
 import { BedrockWorkPlanner } from "./clients/work-planner.js";
+import { SqsIngestionQueue, type IngestionQueue } from "./clients/ingestion-queue.js";
 import { S3ObjectStore } from "./clients/object-store.js";
 import { S3UploadSigner } from "./clients/upload-signer.js";
 import { newId } from "./models/ids.js";
@@ -92,10 +94,15 @@ export function buildApp(config: AppConfig, signingKeyPem?: string): FastifyInst
   const courses = new CoursesService({ courses: new CoursesRepository(dynamoClient, tableName), newId, now });
   const filesRepository = new FilesRepository(dynamoClient, tableName);
   const s3 = new S3Client({ region: config.aws.region });
+  // without a queue (a local run), a deleted file is still hidden and left out of search results
+  const ingestionQueue: IngestionQueue = config.sqs.ingestQueueUrl
+    ? new SqsIngestionQueue(new SQSClient({ region: config.aws.region }), config.sqs.ingestQueueUrl)
+    : { send: async () => {} };
   const files = new FilesService({
     files: filesRepository,
     courses,
     signer: new S3UploadSigner(s3, config.s3.rawBucket),
+    queue: ingestionQueue,
     newId,
     now,
   });

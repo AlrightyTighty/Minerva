@@ -41,4 +41,6 @@ export type PostProcessEvent = BdaCompletionEvent | ReuseProcessedEvent;
  */
 export type IngestionMessage =
   | { kind: "start"; files: FileRef[] }
-  | { kind: "check"; jobId: string; files: FileRef[]; startedAt: number };
+  | { kind: "check"; jobId: string; files: FileRef[]; startedAt: number }
+  /** Deleted files whose search source has to be marked deleted, and the index synced. */
+  | { kind: "remove"; files: FileRef[] };

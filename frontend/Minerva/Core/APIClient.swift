@@ -276,6 +276,10 @@ final class APIClient {
         return try await request("POST", path, body: body)
     }
 
+    func deleteFile(courseId: String, fileId: String) async throws {
+        _ = try await perform(makeRequest("DELETE", "/courses/\(courseId)/files/\(fileId)"))
+    }
+
     func downloadURL(courseId: String, fileId: String) async throws -> DownloadURL {
         try await request("GET", "/courses/\(courseId)/files/\(fileId)/download-url")
     }

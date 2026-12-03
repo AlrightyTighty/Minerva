@@ -53,6 +53,15 @@ export async function filesRoutes(app: FastifyInstance, opts: FilesRoutesOptions
     },
   );
 
+  app.delete<{ Params: { courseId: string; fileId: string } }>(
+    "/courses/:courseId/files/:fileId",
+    async (request, reply) => {
+      const { courseId, fileId } = request.params;
+      await filesService.deleteFile(request.userId, courseId, fileId);
+      return reply.status(204).send();
+    },
+  );
+
   app.get<{ Params: { courseId: string; fileId: string } }>(
     "/courses/:courseId/files/:fileId",
     async (request) => {

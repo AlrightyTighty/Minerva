@@ -25,6 +25,8 @@ final class UploadJob: Identifiable {
 
     var state: State = .uploading
     var fileId: String?
+    /// Why the last attempt to remove the file didn't work.
+    var removeError: String?
 
     init(courseId: String, assignmentId: String? = nil, file: PickedFile, docType: DocType, title: String? = nil) {
         self.courseId = courseId
@@ -44,6 +46,8 @@ final class UploadJob: Identifiable {
     }
 
     var isFailed: Bool { if case .failed = state { true } else { false } }
+    /// While uploading, there may be no id yet to delete the server's copy by.
+    var canRemove: Bool { fileId != nil || isFinished }
     var isReady: Bool { state == .ready }
     var isFinished: Bool { isFailed || isReady }
 }

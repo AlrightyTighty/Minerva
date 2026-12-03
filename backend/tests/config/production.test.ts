@@ -3,6 +3,7 @@ import { createProductionConfig } from "../../src/config/environments/production
 
 const deployed = {
   AWS_REGION: "us-east-2",
+  INGEST_QUEUE_URL: "https://sqs.us-east-2.amazonaws.com/123456789012/ingest",
   TABLE_NAME: "BackendStack-DatebaseTable-ABC",
   RAW_BUCKET: "backendstack-userfilebucket-xyz",
   PROCESSED_BUCKET: "backendstack-processedbucket-xyz",
@@ -24,6 +25,7 @@ describe("createProductionConfig", () => {
     expect(config.dynamodb.tableName).toBe("BackendStack-DatebaseTable-ABC");
     expect(config.s3.rawBucket).toBe("backendstack-userfilebucket-xyz");
     expect(config.s3.processedBucket).toBe("backendstack-processedbucket-xyz");
+    expect(config.sqs.ingestQueueUrl).toBe("https://sqs.us-east-2.amazonaws.com/123456789012/ingest");
     expect(config.bedrock.knowledgeBaseId).toBe("KB12345678");
     expect(config.bedrock.chatModelId).toBe("us.anthropic.claude-sonnet-4-5-20250929-v1:0");
     expect(config.bedrock.matchModelId).toBe("us.anthropic.claude-haiku-4-5-20251001-v1:0");

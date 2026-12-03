@@ -17,6 +17,10 @@ export interface AppConfig {
     /** Bucket holding each file's processed Markdown. */
     processedBucket: string;
   };
+  sqs: {
+    /** The ingestion queue. The API only sends to it, when a file is deleted. */
+    ingestQueueUrl: string;
+  };
   auth: {
     /** The Secrets Manager secret holding the JWT signing key. Production only: a local run makes its own key. */
     jwtKeySecretArn?: string;

@@ -36,15 +36,17 @@ function build() {
   const files = {
     create: vi.fn().mockResolvedValue(true),
     get: vi.fn(),
-    listByCourse: vi.fn(),
+    listByCourse: vi.fn().mockResolvedValue([]),
+    update: vi.fn().mockResolvedValue(true),
   };
+  const queue = { send: vi.fn().mockResolvedValue(undefined) };
   const courses = { getCourse: vi.fn().mockResolvedValue({ courseId: "c1", userId: "u1" }) };
   const signer = {
     signPut: vi.fn().mockResolvedValue({ url: SIGNED_URL }),
     signGet: vi.fn().mockResolvedValue({ url: READ_URL }),
   };
-  const service = new FilesService({ files, courses, signer, newId: () => "f-new", now: () => NOW } as never);
-  return { service, files, courses, signer };
+  const service = new FilesService({ files, courses, signer, queue, newId: () => "f-new", now: () => NOW } as never);
+  return { service, files, courses, signer, queue };
 }
 
 describe("FilesService.createUpload", () => {
@@ -304,5 +306,86 @@ describe("FilesService.getFile", () => {
     files.get.mockResolvedValue(stored({ deletedAt: "2026-10-20T00:00:00.000Z" }));
 
     await expect(service.getFile("u1", "c1", "f1")).rejects.toThrow(FileNotFoundError);
+  });
+});
+
+describe("FilesService.deleteFile", () => {
+  const ref = { userId: "u1", courseId: "c1", fileId: "f1" };
+
+  it("soft deletes the file", async () => {
+    const { service, files } = build();
+    files.get.mockResolvedValue(stored());
+
+    await service.deleteFile("u1", "c1", "f1");
+
+    expect(files.update).toHaveBeenCalledWith(ref, { deletedAt: NOW.toISOString() });
+  });
+
+  it("queues the removal of a file that reached the search index, after marking it deleted", async () => {
+    const { service, files, queue } = build();
+    files.get.mockResolvedValue(stored({ kbPrefix: "kb-source/u1/c1/f1/" }));
+
+    await service.deleteFile("u1", "c1", "f1");
+
+    expect(queue.send).toHaveBeenCalledWith({ kind: "remove", files: [ref] });
+    expect(files.update.mock.invocationCallOrder[0]).toBeLessThan(queue.send.mock.invocationCallOrder[0]);
+  });
+
+  it("queues nothing for a file that never reached the search index", async () => {
+    const { service, files, queue } = build();
+    files.get.mockResolvedValue(stored({ status: "failed" }));
+
+    await service.deleteFile("u1", "c1", "f1");
+
+    expect(queue.send).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["missing", undefined],
+    ["already deleted", stored({ deletedAt: "t" })],
+  ])("says a %s file is not found, and changes nothing", async (_label, found) => {
+    const { service, files, queue } = build();
+    files.get.mockResolvedValue(found);
+
+    await expect(service.deleteFile("u1", "c1", "f1")).rejects.toBeInstanceOf(FileNotFoundError);
+    expect(files.update).not.toHaveBeenCalled();
+    expect(queue.send).not.toHaveBeenCalled();
+  });
+});
+
+describe("FilesService.createUpload with a syllabus", () => {
+  const syllabus = { ...request, docType: "syllabus" as const };
+  const existing = (overrides: Partial<CourseFile> = {}) => stored({ docType: "syllabus", ...overrides });
+  const minutesAgo = (minutes: number) => new Date(NOW.getTime() - minutes * 60_000).toISOString();
+
+  it.each([
+    ["ready", existing()],
+    ["still processing", existing({ status: "parsing" })],
+    ["just registered", existing({ status: "uploaded", createdAt: minutesAgo(1) })],
+  ])("refuses a second one while the first is %s", async (_label, first) => {
+    const { service, files } = build();
+    files.listByCourse.mockResolvedValue([first]);
+
+    await expect(service.createUpload("u1", "c1", syllabus)).rejects.toThrow("already has a syllabus");
+    expect(files.create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["deleted", existing({ deletedAt: "t" })],
+    ["failed", existing({ status: "failed" })],
+    ["abandoned before its bytes arrived", existing({ status: "uploaded", createdAt: minutesAgo(61) })],
+    ["not a syllabus", stored({ docType: "notes" })],
+  ])("allows one when the other file is %s", async (_label, other) => {
+    const { service, files } = build();
+    files.listByCourse.mockResolvedValue([other]);
+
+    await expect(service.createUpload("u1", "c1", syllabus)).resolves.toBeDefined();
+  });
+
+  it("does not limit other kinds of file", async () => {
+    const { service, files } = build();
+    files.listByCourse.mockResolvedValue([existing()]);
+
+    await expect(service.createUpload("u1", "c1", request)).resolves.toBeDefined();
   });
 });

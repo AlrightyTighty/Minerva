@@ -765,6 +765,8 @@ paths:
             - `Only images can have docType "image"`
             - `File is empty`
             - `File is too large`
+            - `This course already has a syllabus. Delete it before adding another.` A course has one syllabus. A
+              syllabus that failed, was deleted, or whose bytes never arrived (after an hour) does not count.
           content:
             application/json:
               schema:
@@ -812,6 +814,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/File"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Files]
+      summary: Delete a file
+      description: |
+        Works in every status. The file leaves the file list, can no longer be read, attached or pinned, and the
+        chat stops using it, search included. Deleting a course's syllabus lets another be added. An assignment's
+        `fileIds` may still name a deleted file, so ignore ids that are not found.
+      operationId: deleteFile
+      responses:
+        "204":
+          description: The file was deleted.
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":

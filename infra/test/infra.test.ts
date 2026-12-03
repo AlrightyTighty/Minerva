@@ -324,12 +324,12 @@ describe('bucket stages never loop', () => {
     );
   });
 
-  test('nothing after post-process writes to any bucket', () => {
-    expect(bucketsWrittenBy('IngestFunction')).toEqual([]);
+  test('ingest writes only to kb-source, to mark a deleted file', () => {
+    expect(bucketsWrittenBy('IngestFunction')).toEqual([bucketId('KbSourceBucket')]);
   });
 
-  test('kb-source is the resting point: nothing but post-process writes it, and the knowledge base only reads it', () => {
-    for (const prefix of ['StartParseFunction', 'IngestFunction', 'ApiFunction']) {
+  test('kb-source is the resting point: only post-process and ingest write it, and the knowledge base only reads it', () => {
+    for (const prefix of ['StartParseFunction', 'ApiFunction']) {
       expect(bucketsWrittenBy(prefix)).not.toContain(bucketId('KbSourceBucket'));
     }
     const knowledgeBasePolicy = Object.values(template.findResources('AWS::IAM::Policy')).find((policy: any) =>
@@ -376,6 +376,11 @@ describe('ingestion queue', () => {
     });
   });
 
+  test('the API can enqueue the removal of a deleted file but not consume', () => {
+    expect(actionsOf(policyStatementsFor('ApiFunction'))).toContain('sqs:SendMessage');
+    expect(actionsOf(policyStatementsFor('ApiFunction'))).not.toContain('sqs:ReceiveMessage');
+  });
+
   test('post-process can enqueue but not consume, ingest can consume and re-queue', () => {
     expect(actionsOf(policyStatementsFor('PostProcessFunction'))).toContain('sqs:SendMessage');
     expect(actionsOf(policyStatementsFor('PostProcessFunction'))).not.toContain('sqs:ReceiveMessage');
@@ -417,7 +422,8 @@ describe('iam', () => {
       PostProcessFunction: [
         'TABLE_NAME', 'BDA_OUTPUT_BUCKET', 'PROCESSED_BUCKET', 'KB_SOURCE_BUCKET', 'SUMMARY_MODEL_ID', 'INGEST_QUEUE_URL',
       ],
-      IngestFunction: ['TABLE_NAME', 'KNOWLEDGE_BASE_ID', 'DATA_SOURCE_ID', 'INGEST_QUEUE_URL'],
+      IngestFunction: ['TABLE_NAME', 'KNOWLEDGE_BASE_ID', 'DATA_SOURCE_ID', 'INGEST_QUEUE_URL', 'KB_SOURCE_BUCKET'],
+      ApiFunction: ['INGEST_QUEUE_URL'],
     };
     for (const [prefix, names] of Object.entries(required)) {
       const { resource } = functionByLogicalPrefix(prefix);
@@ -620,7 +626,11 @@ describe('api', () => {
 
   test('cannot start or run any other stage of the pipeline', () => {
     const actions = actionsOf(policyStatementsFor('ApiFunction'));
-    expect(actions.filter((action) => /^(lambda|sqs|events):/.test(action))).toEqual([]);
+    expect(actions.filter((action) => /^(lambda|events):/.test(action))).toEqual([]);
+    // sending to the ingest queue is how a deleted file leaves the search index. It can do nothing else with a queue
+    expect(actions.filter((action) => action.startsWith('sqs:')).sort()).toEqual(
+      ['sqs:GetQueueAttributes', 'sqs:GetQueueUrl', 'sqs:SendMessage'],
+    );
     expect(actions).not.toContain('bedrock:InvokeDataAutomationAsync');
     expect(actions).not.toContain('bedrock:StartIngestionJob');
   });

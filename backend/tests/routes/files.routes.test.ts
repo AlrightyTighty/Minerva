@@ -214,3 +214,33 @@ describe("GET /courses/:courseId/files/:fileId", () => {
     expect(response.json()).toEqual({ message: 'File "f9" not found' });
   });
 });
+
+describe("DELETE /courses/:courseId/files/:fileId", () => {
+  it("deletes the caller's file and answers 204 with no body", async () => {
+    const { app, services } = buildTestApp();
+
+    const response = await app.inject({ method: "DELETE", url: "/courses/c1/files/f1", headers: AUTH });
+
+    expect(response.statusCode).toBe(204);
+    expect(response.body).toBe("");
+    expect(services.files.deleteFile).toHaveBeenCalledWith("u1", "c1", "f1");
+  });
+
+  it("returns 404 for a missing file, or one that belongs to someone else", async () => {
+    const { app, services } = buildTestApp();
+    services.files.deleteFile.mockRejectedValue(new FileNotFoundError("f9"));
+
+    const response = await app.inject({ method: "DELETE", url: "/courses/c1/files/f9", headers: AUTH });
+
+    expect(response.statusCode).toBe(404);
+  });
+
+  it("needs a signed-in student", async () => {
+    const { app, services } = buildTestApp();
+
+    const response = await app.inject({ method: "DELETE", url: "/courses/c1/files/f1" });
+
+    expect(response.statusCode).toBe(401);
+    expect(services.files.deleteFile).not.toHaveBeenCalled();
+  });
+});

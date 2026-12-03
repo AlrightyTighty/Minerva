@@ -154,21 +154,24 @@ export class CourseTools {
       },
       topK: SEARCH_RESULT_COUNT,
     });
-    if (hits.length === 0) {
-      return { text: "No results found for that query.", summary: `Searched for "${query}": no results` };
-    }
-
+    // a deleted file's chunks stay in the index until it syncs, so they are dropped here too
     const titles = new Map<string, string>();
+    const deleted = new Set<string>();
     for (const id of new Set(hits.flatMap((hit) => (hit.fileId ? [hit.fileId] : [])))) {
       const file = await this.deps.files.get(this.ref(context, id));
       titles.set(id, file?.title ?? id);
+      if (file?.deletedAt) deleted.add(id);
     }
-    const passages = hits.map((hit) =>
+    const found = hits.filter((hit) => !hit.fileId || !deleted.has(hit.fileId));
+    if (found.length === 0) {
+      return { text: "No results found for that query.", summary: `Searched for "${query}": no results` };
+    }
+    const passages = found.map((hit) =>
       hit.fileId ? `[${titles.get(hit.fileId)} (${hit.fileId})]\n${hit.text}` : hit.text,
     );
     return {
       text: passages.join("\n\n---\n\n"),
-      summary: `Searched for "${query}": ${hits.length} result${hits.length === 1 ? "" : "s"}`,
+      summary: `Searched for "${query}": ${found.length} result${found.length === 1 ? "" : "s"}`,
     };
   }
 

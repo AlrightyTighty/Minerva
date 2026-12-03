@@ -1,13 +1,18 @@
 import type { IngestionQueue } from "../clients/ingestion-queue.js";
 import type { KnowledgeBase } from "../clients/knowledge-base.js";
+import type { ObjectStore } from "../clients/object-store.js";
 import type { IngestionMessage } from "../models/events.js";
 import type { FileRef } from "../models/items.js";
+import { kbPartKey, sidecarKey } from "../models/keys.js";
 import type { FilesRepository } from "../repositories/files.repository.js";
+import { buildSidecar } from "./post-process.service.js";
 
 export interface IngestDeps {
   files: FilesRepository;
   knowledgeBase: KnowledgeBase;
   queue: IngestionQueue;
+  objects: Pick<ObjectStore, "putText">;
+  kbSourceBucket: string;
   now?: () => number;
 }
 
@@ -45,6 +50,8 @@ export class IngestService {
     for (const message of messages) {
       if (message.kind === "check") {
         await this.check(message);
+      } else if (message.kind === "remove") {
+        await this.remove(message);
       }
     }
   }
@@ -67,6 +74,27 @@ export class IngestService {
       { kind: "check", jobId: result.jobId, files: pending, startedAt: this.now() },
       CHECK_DELAY_SECONDS,
     );
+  }
+
+  /**
+   * Rewrites each deleted file's sidecar so searches exclude it, then starts a job to pick that up. Safe to repeat.
+   * A job that is already running may have passed these files by, so a busy data source means trying again.
+   */
+  private async remove(message: Extract<IngestionMessage, { kind: "remove" }>): Promise<void> {
+    const { files, knowledgeBase, objects, queue, kbSourceBucket } = this.deps;
+
+    let changed = false;
+    for (const ref of message.files) {
+      const file = await files.get(ref);
+      if (!file?.deletedAt || !file.kbPrefix) {
+        continue;
+      }
+      await objects.putText(kbSourceBucket, sidecarKey(kbPartKey(ref, 1)), buildSidecar(file, 1), "application/json");
+      changed = true;
+    }
+    if (changed && !(await knowledgeBase.startIngestion()).started) {
+      await queue.send(message, BUSY_RETRY_DELAY_SECONDS);
+    }
   }
 
   private async check(message: Extract<IngestionMessage, { kind: "check" }>): Promise<void> {

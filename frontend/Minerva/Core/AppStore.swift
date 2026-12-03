@@ -246,9 +246,40 @@ final class AppStore {
         Task { await run(job) }
     }
 
+    /// Deletes the server's copy, if there is one, then takes the file off the list.
+    func remove(_ job: UploadJob) async {
+        job.removeError = nil
+        do {
+            try await deleteServerCopy(of: job)
+            uploadJobs.removeAll { $0.id == job.id }
+        } catch {
+            job.removeError = error.localizedDescription
+        }
+    }
+
+    private func deleteServerCopy(of job: UploadJob) async throws {
+        guard let fileId = job.fileId else { return }
+        do {
+            try await api.deleteFile(courseId: job.courseId, fileId: fileId)
+        } catch let error as APIError where error.status == 404 && error.message.hasPrefix("File ") {
+            // Already deleted. Any other 404, such as an API without this endpoint, is a failure.
+        }
+        job.fileId = nil
+    }
+
     func retry(_ job: UploadJob) {
         job.state = .uploading
-        Task { await run(job) }
+        job.removeError = nil
+        Task {
+            // The failed attempt is replaced, and a failed syllabus mustn't count against the new one.
+            do {
+                try await deleteServerCopy(of: job)
+            } catch {
+                job.state = .failed(error.localizedDescription)
+                return
+            }
+            await run(job)
+        }
     }
 
     /// Registers the file, sends the bytes to S3, then polls until the server has processed it.

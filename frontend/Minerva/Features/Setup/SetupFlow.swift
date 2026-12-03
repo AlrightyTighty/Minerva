@@ -125,8 +125,14 @@ struct UploadRow: View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(job.file.filename).font(.subheadline.weight(.medium)).lineLimit(1)
+                if job.docType == .syllabus {
+                    Text("Syllabus").font(.footnote.weight(.medium)).foregroundStyle(Color.brand)
+                }
                 if case .failed(let message) = job.state {
                     Text(message).font(.footnote).foregroundStyle(Color.subtleText).lineLimit(2)
+                }
+                if let message = job.removeError {
+                    Text(message).font(.footnote).foregroundStyle(.red).lineLimit(2)
                 }
             }
             Spacer(minLength: 8)
@@ -135,6 +141,10 @@ struct UploadRow: View {
                     .font(.subheadline.weight(.medium))
             } else {
                 Chip(text: job.statusText, tint: job.isReady ? .brand : .primary, fill: job.isReady ? .brandSoft : .chipFill)
+            }
+            if job.canRemove {
+                Button("Remove", role: .destructive) { Task { await store.remove(job) } }
+                    .font(.subheadline.weight(.medium))
             }
         }
     }
@@ -150,13 +160,20 @@ struct AddCourseSheet: View {
     @State private var term = ""
     @State private var syllabus: PickedFile?
     @State private var materials: [PickedFile] = []
-    @State private var picking: Picker?
+    /// What the file picker is for. Kept apart from `showImporter` because closing the picker clears that
+    /// before the result arrives.
+    @State private var picking = Picker.syllabus
+    @State private var showImporter = false
     @State private var isSaving = false
     @State private var errorMessage: String?
 
-    enum Picker: Identifiable {
+    enum Picker {
         case syllabus, materials
-        var id: Self { self }
+    }
+
+    private func pick(_ target: Picker) {
+        picking = target
+        showImporter = true
     }
 
     private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isSaving }
@@ -175,10 +192,18 @@ struct AddCourseSheet: View {
                         TextField("e.g. Fall 2026", text: $term).textFieldStyle(.minerva)
                     }
                     LabeledField(label: "Syllabus") {
-                        DropZone(title: "Choose PDF", files: syllabus.map { [$0] } ?? []) { picking = .syllabus }
+                        // A course has one syllabus, so there's nothing to choose once it has one.
+                        if let syllabus {
+                            PickedFileRow(file: syllabus) { self.syllabus = nil }
+                        } else {
+                            DropZone(title: "Choose PDF", subtitle: "One PDF file") { pick(.syllabus) }
+                        }
                     }
                     LabeledField(label: "Textbooks and materials") {
-                        DropZone(title: "Choose PDFs", files: materials) { picking = .materials }
+                        ForEach(materials) { file in
+                            PickedFileRow(file: file) { materials.removeAll { $0.id == file.id } }
+                        }
+                        DropZone(title: materials.isEmpty ? "Choose PDFs" : "Add more", subtitle: "PDF files") { pick(.materials) }
                     }
                     if let errorMessage { ErrorBanner(message: errorMessage) }
                 }
@@ -193,7 +218,7 @@ struct AddCourseSheet: View {
                 }
             }
             .fileImporter(
-                isPresented: Binding(get: { picking != nil }, set: { if !$0 { picking = nil } }),
+                isPresented: $showImporter,
                 allowedContentTypes: PickedFile.pdfOnly,
                 allowsMultipleSelection: picking == .materials
             ) { result in
@@ -205,12 +230,10 @@ struct AddCourseSheet: View {
     }
 
     private func handle(_ result: Result<[URL], Error>) {
-        let target = picking
-        picking = nil
         do {
             let urls = try result.get()
             let files = try urls.map { try PickedFile.make(from: $0, allowImages: false) }
-            if target == .syllabus { syllabus = files.first } else { materials.append(contentsOf: files) }
+            if picking == .syllabus { syllabus = files.first } else { materials.append(contentsOf: files) }
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
@@ -240,30 +263,43 @@ struct AddCourseSheet: View {
 
 private struct DropZone: View {
     let title: String
-    let files: [PickedFile]
+    let subtitle: String
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                if files.isEmpty {
-                    Text(title).font(.headline).foregroundStyle(Color.brand)
-                    Text("PDF files").font(.footnote).foregroundStyle(Color.subtleText)
-                } else {
-                    ForEach(files) { file in
-                        Text(file.filename).font(.subheadline.weight(.medium)).foregroundStyle(.primary).lineLimit(1)
-                    }
-                    Text("Tap to add more").font(.footnote).foregroundStyle(Color.brand)
-                }
+                Text(title).font(.headline).foregroundStyle(Color.brand)
+                Text(subtitle).font(.footnote).foregroundStyle(Color.subtleText)
             }
             .frame(maxWidth: .infinity, minHeight: 84)
             .padding(.vertical, 8)
+            .contentShape(RoundedRectangle(cornerRadius: 16))
             .overlay(
                 RoundedRectangle(cornerRadius: 16)
                     .strokeBorder(Color.track, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
             )
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// A file chosen but not yet uploaded.
+private struct PickedFileRow: View {
+    let file: PickedFile
+    let remove: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(file.filename).font(.subheadline.weight(.semibold)).lineLimit(1)
+                Text(file.sizeText).font(.footnote).foregroundStyle(Color.subtleText)
+            }
+            Spacer(minLength: 8)
+            Button("Remove", action: remove).font(.subheadline.weight(.medium))
+        }
+        .padding(12)
+        .background(Color.fieldFill, in: RoundedRectangle(cornerRadius: 16))
     }
 }
 

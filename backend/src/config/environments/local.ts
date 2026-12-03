@@ -14,6 +14,10 @@ export const localConfig: AppConfig = {
     rawBucket: process.env.RAW_BUCKET ?? "minerva-local-raw",
     processedBucket: process.env.PROCESSED_BUCKET ?? "minerva-local-processed",
   },
+  sqs: {
+    // unset by default: a local run has no ingest job to receive anything
+    ingestQueueUrl: process.env.INGEST_QUEUE_URL ?? "",
+  },
   auth: {
     issuer: "minerva-api",
     audience: "minerva-app",

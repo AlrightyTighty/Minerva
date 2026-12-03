@@ -70,7 +70,10 @@ export function parseS3Uri(uri: string): { bucket: string; key: string } {
   return { bucket: match[1], key: match[2] };
 }
 
-export function buildSidecar(file: Pick<CourseFile, "fileId" | "userId" | "courseId" | "docType">, part: number): string {
+export function buildSidecar(
+  file: Pick<CourseFile, "fileId" | "userId" | "courseId" | "docType" | "deletedAt">,
+  part: number,
+): string {
   return JSON.stringify({
     metadataAttributes: {
       file_id: file.fileId,
@@ -79,7 +82,7 @@ export function buildSidecar(file: Pick<CourseFile, "fileId" | "userId" | "cours
       doc_type: file.docType,
       part,
       // flipped by soft delete, so searches can exclude the file's chunks without removing them
-      deleted: false,
+      deleted: Boolean(file.deletedAt),
     },
   });
 }
@@ -137,7 +140,7 @@ export class PostProcessService {
     if (!file) {
       return "missing-file";
     }
-    if (file.status !== "parsing") {
+    if (file.status !== "parsing" || file.deletedAt) {
       return "skipped";
     }
 
