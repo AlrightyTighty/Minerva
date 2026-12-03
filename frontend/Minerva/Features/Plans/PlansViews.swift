@@ -497,8 +497,10 @@ private struct PlanPreferencesView: View {
 
                     LabeledField(label: "Notes for this plan") {
                         TextField("For example: nothing after 9pm this week", text: $draft.notes, axis: .vertical)
-                            .lineLimit(3...8)
-                            .textFieldStyle(.minerva)
+                            .lineLimit(5...10)
+                            // Not `.minerva`, whose fixed one-line height clips a field that grows.
+                            .padding(16)
+                            .background(Color.fieldFill, in: RoundedRectangle(cornerRadius: 14))
                             .onChange(of: draft.notes) { _, text in
                                 if text.count > PlanLimits.notesLength { draft.notes = String(text.prefix(PlanLimits.notesLength)) }
                             }

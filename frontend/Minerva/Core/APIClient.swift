@@ -257,6 +257,10 @@ final class APIClient {
         try await request("POST", "/courses", body: CreateCourseBody(name: name))
     }
 
+    func deleteCourse(courseId: String) async throws {
+        _ = try await perform(makeRequest("DELETE", "/courses/\(courseId)"))
+    }
+
     func matchCourses(names: [String]) async throws -> [CourseMatch] {
         try await requestList("/courses/match", method: "POST", body: MatchCoursesBody(itemNames: names))
     }

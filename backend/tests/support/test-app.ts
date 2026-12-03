@@ -66,6 +66,9 @@ export function buildTestApp(): { app: FastifyInstance; services: MockedServices
       deleteAssignment: vi.fn(),
       createFileUpload: vi.fn(),
     },
+    courseDeletion: {
+      deleteCourse: vi.fn(),
+    },
     courseMatch: {
       matchItems: vi.fn(),
     },

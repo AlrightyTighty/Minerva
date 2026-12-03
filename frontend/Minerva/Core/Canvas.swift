@@ -19,6 +19,14 @@ struct CanvasSchool: Identifiable, Hashable {
     }
 }
 
+/// A course the student is currently enrolled in on Canvas.
+struct CanvasCourse: Identifiable, Hashable {
+    let id = UUID()
+    let name: String
+    let code: String
+    let term: String
+}
+
 struct CanvasEvent: Identifiable, Hashable {
     let id = UUID().uuidString
     let title: String

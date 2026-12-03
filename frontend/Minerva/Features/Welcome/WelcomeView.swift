@@ -31,12 +31,15 @@ struct WelcomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("M")
-                    .font(.system(size: 30, weight: .bold))
+                Image(.logo)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(10)
                     .foregroundStyle(Color.onBrand)
-                    .frame(width: 64, height: 64)
-                    .background(Color.brand, in: RoundedRectangle(cornerRadius: 18))
+                    .frame(width: 96, height: 96)
+                    .background(Color.brand, in: RoundedRectangle(cornerRadius: 24))
                     .padding(.top, 48)
+                    .accessibilityHidden(true)
 
                 Text("Minerva")
                     .font(.system(size: 34, weight: .bold))

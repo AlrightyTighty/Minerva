@@ -214,6 +214,19 @@ final class AppStore {
         return course
     }
 
+    /// Deletes a course, which takes its files and assignments with it on the server.
+    func deleteCourse(_ courseId: String) async throws {
+        try await api.deleteCourse(courseId: courseId)
+        courses.removeAll { $0.courseId == courseId }
+        assignments.removeAll { $0.courseId == courseId }
+        threadsByCourse[courseId] = nil
+        uploadJobs.removeAll { $0.courseId == courseId }
+        courseMeta[courseId] = nil
+        saveMeta()
+        // Work plans may have been built around its assignments.
+        await onAssignmentCompletionChanged?()
+    }
+
     /// The course that holds chats and uploads that aren't about a specific course.
     func generalCourse() async throws -> Course {
         if let id = UserDefaults.standard.string(forKey: "minerva.generalCourseId"), let existing = course(id) {
@@ -255,6 +268,12 @@ final class AppStore {
         } catch {
             job.removeError = error.localizedDescription
         }
+    }
+
+    /// Deletes a file already on the server, and drops any upload of it still listed from this session.
+    func deleteFile(courseId: String, fileId: String) async throws {
+        try await api.deleteFile(courseId: courseId, fileId: fileId)
+        uploadJobs.removeAll { $0.fileId == fileId }
     }
 
     private func deleteServerCopy(of job: UploadJob) async throws {

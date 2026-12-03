@@ -52,6 +52,7 @@ struct SetupCoursesView: View {
     @Environment(AppStore.self) private var store
     @Binding var path: [SetupStep]
     @State private var showAddCourse = false
+    @State private var showCanvasCourses = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -68,6 +69,8 @@ struct SetupCoursesView: View {
                         ForEach(store.pickableCourses) { course in
                             SetupCourseCard(course: course)
                         }
+                        Button("Import from Canvas") { showCanvasCourses = true }
+                            .buttonStyle(.soft)
                         Button("Add course") { showAddCourse = true }
                             .buttonStyle(.soft)
                     }
@@ -87,6 +90,9 @@ struct SetupCoursesView: View {
         }
         .sheet(isPresented: $showAddCourse) {
             AddCourseSheet()
+        }
+        .sheet(isPresented: $showCanvasCourses) {
+            CanvasCoursesSheet()
         }
     }
 }
@@ -157,7 +163,7 @@ struct AddCourseSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
     @State private var code = ""
-    @State private var term = ""
+    @State private var term = Self.currentTerm()
     @State private var syllabus: PickedFile?
     @State private var materials: [PickedFile] = []
     /// What the file picker is for. Kept apart from `showImporter` because closing the picker clears that
@@ -174,6 +180,13 @@ struct AddCourseSheet: View {
     private func pick(_ target: Picker) {
         picking = target
         showImporter = true
+    }
+
+    /// "Spring 2027" from January to May, otherwise "Fall 2027". Summer isn't guessed, so June and July get
+    /// the fall that's coming.
+    private static func currentTerm(on date: Date = .now) -> String {
+        let parts = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: date)
+        return "\(parts.month! <= 5 ? "Spring" : "Fall") \(parts.year!)"
     }
 
     private var canSave: Bool { !name.trimmingCharacters(in: .whitespaces).isEmpty && !isSaving }
@@ -404,7 +417,7 @@ struct SetupCanvasView: View {
         }
         .task(id: query) { await search() }
         .fullScreenCover(item: $school) { school in
-            CanvasLoginSheet(school: school) { url in importEvents(from: url) }
+            CanvasLoginSheet(school: school, goal: .calendarLink { url in importEvents(from: url) })
         }
         .alert("Paste a calendar link", isPresented: $showLink) {
             TextField("https://…", text: $link)

@@ -159,8 +159,10 @@ final class ChatViewModel {
 
 struct ChatView: View {
     @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
     @State private var model: ChatViewModel
     @State private var showImporter = false
+    @State private var showFiles = false
     @State private var importError: String?
     @FocusState private var focused: Bool
 
@@ -223,7 +225,23 @@ struct ChatView: View {
         }
         .navigationTitle(model.thread.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showFiles = true } label: { Image(systemName: "doc.on.doc") }
+                    .accessibilityLabel("Files in this chat")
+            }
+        }
+        .sheet(isPresented: $showFiles) { ChatFilesSheet(courseId: model.thread.courseId) }
         .task { await model.load(store: store) }
+        .onChange(of: router.incomingAttachment, initial: true) { _, incoming in
+            guard let incoming, incoming.threadId == model.thread.threadId else { return }
+            router.incomingAttachment = nil
+            if model.pending.count < 5 {
+                model.attach([incoming.file], store: store)
+            } else {
+                importError = "A message can have up to 5 files. Remove one, then share the file again."
+            }
+        }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: PickedFile.allowedTypes, allowsMultipleSelection: true) { result in
             do {
                 model.attach(try result.get().map { try PickedFile.make(from: $0, allowImages: true) }, store: store)
@@ -280,6 +298,9 @@ struct ChatView: View {
                 .accessibilityLabel("Send")
                 .disabled(!model.canSend)
             }
+            Text("Your chats are never used to train AI models.")
+                .font(.caption2)
+                .foregroundStyle(Color.subtleText)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)

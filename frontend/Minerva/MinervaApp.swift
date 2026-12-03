@@ -36,7 +36,10 @@ struct MinervaApp: App {
                 .environment(plans)
                 .environment(router)
                 .tint(.brand)
-                .onOpenURL { OAuthSignIn.handle($0) }
+                .onOpenURL { url in
+                    // A file waits here until the student is signed in and past setup.
+                    if url.isFileURL { router.importFile(url) } else { OAuthSignIn.handle(url) }
+                }
         }
     }
 }

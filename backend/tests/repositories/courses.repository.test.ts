@@ -55,3 +55,23 @@ describe("CoursesRepository", () => {
     expect(send.mock.calls[1][0].input.ExclusiveStartKey).toEqual({ PK: "k" });
   });
 });
+
+describe("CoursesRepository.softDelete", () => {
+  it("marks an existing course as deleted", async () => {
+    const send = vi.fn().mockResolvedValue({});
+
+    await expect(createRepository(send).softDelete("u1", "c1", "t")).resolves.toBe(true);
+
+    const input = send.mock.calls[0][0].input;
+    expect(input.Key).toEqual({ PK: "USER#u1", SK: "COURSE#c1" });
+    expect(input.ExpressionAttributeValues).toEqual({ ":deletedAt": "t" });
+    expect(input.ConditionExpression).toBe("attribute_exists(PK)");
+  });
+
+  it("returns false rather than creating a missing course", async () => {
+    const err = new Error("no");
+    err.name = "ConditionalCheckFailedException";
+
+    await expect(createRepository(vi.fn().mockRejectedValue(err)).softDelete("u1", "c9", "t")).resolves.toBe(false);
+  });
+});

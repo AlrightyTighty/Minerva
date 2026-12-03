@@ -3,6 +3,7 @@ import type { AccessTokenVerifier } from "../auth/access-tokens.js";
 import type { AssignmentsService } from "../services/assignments.service.js";
 import type { AuthService } from "../services/auth.service.js";
 import type { ChatService } from "../services/chat.service.js";
+import type { CourseDeletionService } from "../services/course-deletion.service.js";
 import type { CourseMatchService } from "../services/course-match.service.js";
 import type { CoursesService } from "../services/courses.service.js";
 import type { FilesService } from "../services/files.service.js";
@@ -28,6 +29,7 @@ export interface ApiServices {
   auth: AuthService;
   users: UsersService;
   courses: CoursesService;
+  courseDeletion: CourseDeletionService;
   files: FilesService;
   assignments: AssignmentsService;
   courseMatch: CourseMatchService;
@@ -53,7 +55,10 @@ export function registerApiRoutes(app: FastifyInstance, services: ApiServices): 
 
     protectedApp.register(protectedAuthRoutes, { authService: services.auth });
     protectedApp.register(profileRoutes, { usersService: services.users });
-    protectedApp.register(coursesRoutes, { coursesService: services.courses });
+    protectedApp.register(coursesRoutes, {
+      coursesService: services.courses,
+      courseDeletionService: services.courseDeletion,
+    });
     protectedApp.register(filesRoutes, { filesService: services.files });
     protectedApp.register(assignmentsRoutes, { assignmentsService: services.assignments });
     protectedApp.register(courseMatchRoutes, { courseMatchService: services.courseMatch });

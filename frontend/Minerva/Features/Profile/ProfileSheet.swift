@@ -18,6 +18,7 @@ struct ProfileSheet: View {
     @State private var message: String?
     @State private var messageIsError = false
     @State private var showAddCourse = false
+    @State private var showCanvasCourses = false
     @State private var showChangePassword = false
     @State private var confirmSignOut = false
 
@@ -36,6 +37,10 @@ struct ProfileSheet: View {
 
                     preferencesSection
                     coursesSection
+
+                    NavigationLink("What data do you use?") { DataUseView() }
+                        .font(.subheadline.weight(.medium))
+                        .frame(maxWidth: .infinity)
 
                     VStack(spacing: 12) {
                         if let provider = store.oauthProvider {
@@ -58,6 +63,7 @@ struct ProfileSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .sheet(isPresented: $showAddCourse) { AddCourseSheet() }
+            .sheet(isPresented: $showCanvasCourses) { CanvasCoursesSheet() }
             .sheet(isPresented: $showChangePassword) { ChangePasswordSheet() }
             .confirmationDialog("Sign out of Minerva?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Sign out", role: .destructive) { store.signOut() }
@@ -120,17 +126,26 @@ struct ProfileSheet: View {
             if !store.pickableCourses.isEmpty {
                 RowGroup {
                     ForEach(store.pickableCourses) { course in
-                        HStack(spacing: 12) {
-                            Badge(text: store.initials(course.courseId), size: 40)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(store.displayName(course.courseId)).font(.headline)
-                                Text([store.code(course.courseId), store.term(course.courseId)].compactMap { $0 }.joined(separator: " · "))
-                                    .font(.subheadline).foregroundStyle(Color.subtleText)
+                        NavigationLink {
+                            CourseDetailView(courseId: course.courseId)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Badge(text: store.initials(course.courseId), size: 40)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(store.displayName(course.courseId)).font(.headline).multilineTextAlignment(.leading)
+                                    Text([store.code(course.courseId), store.term(course.courseId)].compactMap { $0 }.joined(separator: " · "))
+                                        .font(.subheadline).foregroundStyle(Color.subtleText)
+                                }
+                                Spacer(minLength: 8)
+                                Image(systemName: "chevron.right").foregroundStyle(.secondary)
                             }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             }
+            Button("Import from Canvas") { showCanvasCourses = true }.buttonStyle(.soft)
             Button("Add course") { showAddCourse = true }.buttonStyle(.soft)
         }
     }

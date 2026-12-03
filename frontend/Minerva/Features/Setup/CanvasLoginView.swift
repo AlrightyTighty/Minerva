@@ -10,29 +10,37 @@ import SwiftUI
 import WebKit
 
 enum CanvasLoginPhase {
-    case signingIn, findingCalendar
+    case signingIn, finding
+}
+
+/// What to read from Canvas once the student has signed in.
+enum CanvasLoginGoal {
+    case calendarLink((URL) -> Void)
+    case courses(([CanvasCourse]) -> Void)
 }
 
 struct CanvasLoginSheet: View {
     @Environment(\.dismiss) private var dismiss
     let school: CanvasSchool
-    let onLink: (URL) -> Void
+    let goal: CanvasLoginGoal
     @State private var phase = CanvasLoginPhase.signingIn
     @State private var failure: String?
+
+    private var isImportingCourses: Bool { if case .courses = goal { true } else { false } }
 
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
-                CanvasWebView(school: school, phase: $phase, onLink: { url in
+                CanvasWebView(school: school, goal: goal, phase: $phase, onFinish: { deliver in
                     dismiss()
-                    onLink(url)
+                    deliver()
                 }, onFailure: { failure = $0 })
                 .ignoresSafeArea(edges: .bottom)
 
-                if phase == .findingCalendar, failure == nil {
+                if phase == .finding, failure == nil {
                     HStack(spacing: 10) {
                         ProgressView()
-                        Text("Finding your calendar…").font(.subheadline.weight(.medium))
+                        Text(isImportingCourses ? "Finding your courses…" : "Finding your calendar…").font(.subheadline.weight(.medium))
                     }
                     .padding(.horizontal, 18).padding(.vertical, 12)
                     .background(.regularMaterial, in: Capsule())
@@ -55,8 +63,9 @@ struct CanvasLoginSheet: View {
 
 private struct CanvasWebView: UIViewRepresentable {
     let school: CanvasSchool
+    let goal: CanvasLoginGoal
     @Binding var phase: CanvasLoginPhase
-    let onLink: (URL) -> Void
+    let onFinish: (() -> Void) -> Void
     let onFailure: (String) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -107,12 +116,55 @@ private struct CanvasWebView: UIViewRepresentable {
         return { loggedIn: loggedIn, ics: ics };
         """
 
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            guard !finished, let url = webView.url, url.host?.lowercased() == parent.school.host else { return }
-            Task { await inspect(webView, url: url) }
+        /// Canvas's own course list, a page at a time. The `Link` header says where the next page is.
+        private static let coursesScript = """
+        let next = '/api/v1/courses?enrollment_state=active&include[]=term&per_page=100';
+        const courses = [];
+        for (let page = 0; next && page < 10; page++) {
+          const r = await fetch(next, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+          if (!r.ok) return { loggedIn: r.status !== 401, courses: null };
+          const list = JSON.parse((await r.text()).replace(/^while\\(1\\);/, ''));
+          for (const c of list) {
+            if (c.name) courses.push({ name: c.name, code: c.course_code || '', term: (c.term && c.term.name) || '' });
+          }
+          const link = (r.headers.get('Link') || '').match(/<([^>]+)>;\\s*rel="next"/);
+          next = link ? link[1] : null;
+        }
+        return { loggedIn: true, courses: courses };
+        """
+
+        private func readCourses(_ webView: WKWebView, deliver: @escaping ([CanvasCourse]) -> Void) async {
+            // Fails quietly while signed out: the student is still on the sign-in pages.
+            guard let result = try? await webView.callAsyncJavaScript(Self.coursesScript, contentWorld: .page) as? [String: Any],
+                  !finished, result["loggedIn"] as? Bool == true else { return }
+            parent.phase = .finding
+            guard let list = result["courses"] as? [[String: String]] else {
+                parent.onFailure("Signed in, but Canvas wouldn't share your course list. You can add courses by hand instead.")
+                return
+            }
+            finished = true
+            webView.stopLoading()
+            let courses = list.compactMap { entry -> CanvasCourse? in
+                guard let name = entry["name"]?.trimmed, !name.isEmpty else { return nil }
+                let code = entry["code"]?.trimmed ?? ""
+                let term = entry["term"]?.trimmed ?? ""
+                // Canvas repeats the name as the code, and calls a missing term "Default Term".
+                return CanvasCourse(name: name, code: code == name ? "" : code, term: term == "Default Term" ? "" : term)
+            }
+            parent.onFinish { deliver(courses) }
         }
 
-        private func inspect(_ webView: WKWebView, url: URL) async {
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            guard !finished, let url = webView.url, url.host?.lowercased() == parent.school.host else { return }
+            Task {
+                switch parent.goal {
+                case .calendarLink(let deliver): await inspect(webView, url: url, deliver: deliver)
+                case .courses(let deliver): await readCourses(webView, deliver: deliver)
+                }
+            }
+        }
+
+        private func inspect(_ webView: WKWebView, url: URL, deliver: @escaping (URL) -> Void) async {
             let result = try? await webView.callAsyncJavaScript(Self.script, contentWorld: .page) as? [String: Any]
             guard !finished, result?["loggedIn"] as? Bool == true else { return }
 
@@ -120,22 +172,22 @@ private struct CanvasWebView: UIViewRepresentable {
             if !onCalendar && !openedCalendar {
                 // Signed in: go to the calendar, which is where the feed lives.
                 openedCalendar = true
-                parent.phase = .findingCalendar
+                parent.phase = .finding
                 if let calendar = URL(string: "https://\(parent.school.host)/calendar") { webView.load(URLRequest(url: calendar)) }
                 return
             }
             guard onCalendar else { return }
-            parent.phase = .findingCalendar
+            parent.phase = .finding
 
             if let link = (result?["ics"] as? String).flatMap(CanvasFeed.normalize) {
                 finished = true
                 webView.stopLoading()
-                parent.onLink(link)
+                parent.onFinish { deliver(link) }
             } else if attempts < 3 {
                 // The calendar page builds itself after it loads, so look again shortly.
                 attempts += 1
                 try? await Task.sleep(for: .seconds(1.5))
-                await inspect(webView, url: url)
+                await inspect(webView, url: url, deliver: deliver)
             } else {
                 parent.onFailure("Signed in, but we couldn't find your calendar link. You can paste it in instead.")
             }

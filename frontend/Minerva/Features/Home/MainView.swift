@@ -37,6 +37,9 @@ struct MainView: View {
         .sheet(isPresented: $router.showProfile) {
             ProfileSheet()
         }
+        .sheet(item: $router.sharedFile) { shared in
+            ImportSheet(shared: shared)
+        }
         .fullScreenCover(item: $router.newChat) { request in
             NewChatView(request: request)
         }
@@ -49,7 +52,8 @@ struct MainView: View {
     private func destination(_ route: Route) -> some View {
         switch route {
         case .plan(let id): PlanDetailView(planId: id)
-        case .chat(let thread): ChatView(thread: thread)
+        // A different chat gets its own view model, even in the same place on the stack.
+        case .chat(let thread): ChatView(thread: thread).id(thread.threadId)
         }
     }
 }

@@ -26,6 +26,18 @@ struct NewChatRequest: Identifiable {
     var itemId: String?
 }
 
+/// A file another app handed to Minerva.
+struct SharedFile: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+/// A shared file on its way to a chat's message box.
+struct IncomingAttachment: Equatable {
+    let threadId: String
+    let file: PickedFile
+}
+
 struct AddItemRequest: Identifiable {
     let id = UUID()
     var day: Date
@@ -43,6 +55,22 @@ final class Router {
     var addItem: AddItemRequest?
     var showPlanWizard = false
     var showProfile = false
+    var sharedFile: SharedFile?
+    var incomingAttachment: IncomingAttachment?
+
+    /// Closes whatever is open, then asks where to save the file.
+    func importFile(_ url: URL) {
+        itemDetail = nil
+        newChat = nil
+        addItem = nil
+        showPlanWizard = false
+        showProfile = false
+        sharedFile = nil
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            sharedFile = SharedFile(url: url)
+        }
+    }
 
     /// Shows a plan in the Work plans tab.
     func openPlan(_ id: String) {
@@ -65,6 +93,8 @@ final class Router {
         addItem = nil
         showPlanWizard = false
         showProfile = false
+        sharedFile = nil
+        incomingAttachment = nil
     }
 
     /// Dismisses the item sheet, then opens a new chat for it once the dismissal has finished.

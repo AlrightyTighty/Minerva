@@ -69,6 +69,12 @@ struct CourseFile: Codable, Identifiable, Hashable {
     var createdAt: Date
     var updatedAt: Date
     var id: String { fileId }
+
+    /// Whether this takes the course's one syllabus slot. The same rule as the API: failed uploads, and ones
+    /// whose bytes never arrived within an hour, don't count.
+    var countsAsSyllabus: Bool {
+        docType == .syllabus && status != .failed && !(status == .uploaded && createdAt < Date.now.addingTimeInterval(-3600))
+    }
 }
 
 struct UploadTarget: Codable {

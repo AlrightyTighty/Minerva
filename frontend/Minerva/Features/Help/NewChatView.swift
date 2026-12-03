@@ -101,6 +101,7 @@ struct NewChatView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .disabled(isStarting)
+            .background(Color(uiColor: .systemBackground))
 
             .navigationTitle("New chat")
             .navigationBarTitleDisplayMode(.inline)
@@ -131,6 +132,8 @@ struct NewChatView: View {
                 if !modeChosen { mode = selectedItem?.assignmentId != nil ? .assignmentHelp : .conceptReview }
             }
         }
+        // Set explicitly: this screen has been seen with nothing behind it.
+        .presentationBackground(Color(uiColor: .systemBackground))
     }
 
     private func seedFromItem() {

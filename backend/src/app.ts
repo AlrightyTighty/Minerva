@@ -38,6 +38,7 @@ import { registerApiRoutes } from "./routes/index.js";
 import { AssignmentsService } from "./services/assignments.service.js";
 import { AuthService } from "./services/auth.service.js";
 import { ChatService } from "./services/chat.service.js";
+import { CourseDeletionService } from "./services/course-deletion.service.js";
 import { CourseMatchService } from "./services/course-match.service.js";
 import { CoursesService } from "./services/courses.service.js";
 import { FilesService } from "./services/files.service.js";
@@ -91,7 +92,8 @@ export function buildApp(config: AppConfig, signingKeyPem?: string): FastifyInst
     now,
   });
   const users = new UsersService({ users: usersRepository, newId, now });
-  const courses = new CoursesService({ courses: new CoursesRepository(dynamoClient, tableName), newId, now });
+  const coursesRepository = new CoursesRepository(dynamoClient, tableName);
+  const courses = new CoursesService({ courses: coursesRepository, newId, now });
   const filesRepository = new FilesRepository(dynamoClient, tableName);
   const s3 = new S3Client({ region: config.aws.region });
   // without a queue (a local run), a deleted file is still hidden and left out of search results
@@ -108,8 +110,16 @@ export function buildApp(config: AppConfig, signingKeyPem?: string): FastifyInst
   });
 
   const workPlansRepository = new WorkPlansRepository(dynamoClient, tableName);
+  const assignmentsRepository = new AssignmentsRepository(dynamoClient, tableName);
+  const courseDeletion = new CourseDeletionService({
+    courses,
+    repository: coursesRepository,
+    files,
+    assignments: assignmentsRepository,
+    now,
+  });
   const assignments = new AssignmentsService({
-    assignments: new AssignmentsRepository(dynamoClient, tableName),
+    assignments: assignmentsRepository,
     courses,
     files,
     planSync: new WorkPlanSyncService({ workPlans: workPlansRepository }),
@@ -166,7 +176,7 @@ export function buildApp(config: AppConfig, signingKeyPem?: string): FastifyInst
     now,
   });
 
-  registerApiRoutes(app, { tokens: accessTokens, auth, users, courses, files, assignments, courseMatch, workPlans, threads, chat });
+  registerApiRoutes(app, { tokens: accessTokens, auth, users, courses, courseDeletion, files, assignments, courseMatch, workPlans, threads, chat });
 
   return app;
 }

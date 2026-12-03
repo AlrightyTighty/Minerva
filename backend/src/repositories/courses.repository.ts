@@ -1,4 +1,4 @@
-import { GetCommand, PutCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, PutCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import type { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
 import type { Course } from "../models/items.js";
 import { COURSE_PREFIX, courseSk, userPk } from "../models/keys.js";
@@ -38,6 +38,27 @@ export class CoursesRepository {
       }),
     );
     return result.Item ? stripKeys<Course>(result.Item) : undefined;
+  }
+
+  /** Sets deletedAt. Returns false if the course does not exist. */
+  async softDelete(userId: string, courseId: string, deletedAt: string): Promise<boolean> {
+    try {
+      await this.client.send(
+        new UpdateCommand({
+          TableName: this.tableName,
+          Key: { PK: userPk(userId), SK: courseSk(courseId) },
+          UpdateExpression: "SET deletedAt = :deletedAt",
+          ConditionExpression: "attribute_exists(PK)",
+          ExpressionAttributeValues: { ":deletedAt": deletedAt },
+        }),
+      );
+      return true;
+    } catch (err) {
+      if (isConditionalCheckFailed(err)) {
+        return false;
+      }
+      throw err;
+    }
   }
 
   /** Every course of the user, including soft-deleted ones. */

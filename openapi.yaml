@@ -710,6 +710,24 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /courses/{courseId}:
+    parameters:
+      - $ref: "#/components/parameters/CourseId"
+    delete:
+      tags: [Courses]
+      summary: Delete a course
+      description: |
+        Also deletes the course's files and assignments. Its chats can no longer be listed. Work plans keep any
+        items they already have for those assignments.
+      operationId: deleteCourse
+      responses:
+        "204":
+          description: The course was deleted.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
   /courses/{courseId}/files:
     parameters:
       - $ref: "#/components/parameters/CourseId"
