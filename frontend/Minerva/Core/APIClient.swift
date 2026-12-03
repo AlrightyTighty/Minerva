@@ -258,7 +258,7 @@ final class APIClient {
     }
 
     func matchCourses(names: [String]) async throws -> [CourseMatch] {
-        try await requestList("/courses/match", method: "POST", body: MatchCoursesBody(courseNames: names))
+        try await requestList("/courses/match", method: "POST", body: MatchCoursesBody(itemNames: names))
     }
 
     // MARK: Files

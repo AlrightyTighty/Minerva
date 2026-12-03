@@ -197,18 +197,20 @@ info:
       `fileIds`. The file is also an ordinary file of the course. `docType` is optional here: it defaults to
       `assignment` for a PDF and `image` for an image.
 
-    ## Matching calendar courses to Minerva courses
+    ## Matching calendar items to Minerva courses
 
-    `POST /courses/match` is for importing assignments from Canvas or another calendar. Calendar items name their
-    course in their own way (`CS3114-F26 Data Structures`, `MATH 2214 - 004`), so the client sends those names and gets
-    back which of the student's Minerva courses each one refers to. An AI decides, and it only ever sees the student's
-    own course names.
+    `POST /courses/match` is for importing assignments from Canvas or another calendar. Given the names of calendar
+    items (`Project 1 [CS3114-F26]`, `Quiz 4: integration by parts`), it works out which of the student's Minerva
+    courses each item belongs to. An AI decides, and it only ever sees the student's own course names and the item
+    names that were sent.
 
-    - Send `courseNames`, the distinct course names from the calendar (1 to 50, up to 200 characters each).
-    - The response has one entry per name, **in the same order**, each with the name as it was sent and a `courseId`.
+    - Send `itemNames`, the distinct calendar item names, as they appear in the calendar (1 to 50, up to 200
+      characters each).
+    - The response has one entry per item name, **in the same order**, each with the `itemName` as it was sent and a
+      `courseId`.
     - `courseId` is **`null` when there is no confident match**, for example because the course is not in Minerva yet.
       Handle `null` in the UI (offer to create a course, or let the student pick one) and never guess on the client.
-    - Two names can match the same course. A name that is blank gets `null`.
+    - Many items can belong to the same course. An item name that is blank gets `null`.
     - If the AI is unavailable the response is `502`, and the request can simply be retried.
 
     ## Work plans
@@ -841,11 +843,11 @@ paths:
   /courses/match:
     post:
       tags: [Courses]
-      summary: Match calendar course names to the student's courses
+      summary: Match calendar items to the student's courses
       description: |
-        For importing assignments from Canvas or another calendar. Returns, for each name, the Minerva course it
-        refers to, or `null` when there is no confident match. See "Matching calendar courses to Minerva courses" in
-        the API description.
+        For importing assignments from Canvas or another calendar. Returns, for each calendar item name, the Minerva
+        course the item belongs to, or `null` when there is no confident match. See "Matching calendar items to
+        Minerva courses" in the API description.
       operationId: matchCourses
       requestBody:
         required: true
@@ -854,19 +856,19 @@ paths:
             schema:
               $ref: "#/components/schemas/CourseMatchRequest"
             example:
-              courseNames: ["CS3114-F26 Data Structures", "ENGL 1105 - Section 12"]
+              itemNames: ["Project 1 [CS3114-F26]", "Essay 2 draft due [ENGL1105-012]"]
       responses:
         "200":
-          description: One match per name, in the order sent.
+          description: One match per item name, in the order sent.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/CourseMatchResponse"
               example:
                 matches:
-                  - courseName: CS3114-F26 Data Structures
+                  - itemName: Project 1 [CS3114-F26]
                     courseId: 01M5V3JETGK5Q0XWZS91QGS02T
-                  - courseName: ENGL 1105 - Section 12
+                  - itemName: Essay 2 draft due [ENGL1105-012]
                     courseId: null
         "400":
           $ref: "#/components/responses/BadRequest"
@@ -2179,12 +2181,12 @@ components:
 
     CourseMatchRequest:
       type: object
-      required: [courseNames]
+      required: [itemNames]
       additionalProperties: false
       properties:
-        courseNames:
+        itemNames:
           type: array
-          description: Course names taken from a calendar or Canvas, as they appear there.
+          description: Names of calendar items taken from a calendar or Canvas, as they appear there.
           minItems: 1
           maxItems: 50
           items:
@@ -2194,16 +2196,16 @@ components:
 
     CourseMatch:
       type: object
-      required: [courseName, courseId]
+      required: [itemName, courseId]
       properties:
-        courseName:
+        itemName:
           type: string
-          description: The name exactly as it was sent.
+          description: The calendar item name exactly as it was sent.
         courseId:
           type:
             - string
             - "null"
-          description: The id of the matching Minerva course, or `null` when there is no confident match.
+          description: The id of the Minerva course the item belongs to, or `null` when there is no confident match.
 
     CourseMatchResponse:
       type: object

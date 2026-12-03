@@ -397,7 +397,7 @@ final class AppStore {
         // The API takes at most 50 names at a time.
         for start in stride(from: 0, to: distinct.count, by: 50) {
             let batch = Array(distinct[start..<min(start + 50, distinct.count)])
-            for match in try await api.matchCourses(names: batch) { result[match.courseName] = match.courseId }
+            for match in try await api.matchCourses(names: batch) { result[match.itemName] = match.courseId }
         }
         return result
     }
