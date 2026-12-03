@@ -11,43 +11,14 @@
 		7A00000000000000000000C2 /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = 7A00000000000000000000B2 /* SwiftMath */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		4CBE14B1306ECAE200D4B7B1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4CBE149B306ECAE100D4B7B1 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 4CBE14A2306ECAE100D4B7B1;
-			remoteInfo = Minerva;
-		};
-		4CBE14BB306ECAE200D4B7B1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4CBE149B306ECAE100D4B7B1 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 4CBE14A2306ECAE100D4B7B1;
-			remoteInfo = Minerva;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
 		4CBE14A3306ECAE100D4B7B1 /* Minerva.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Minerva.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4CBE14B0306ECAE200D4B7B1 /* MinervaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MinervaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		4CBE14BA306ECAE200D4B7B1 /* MinervaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MinervaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4CBE14A5306ECAE100D4B7B1 /* Minerva */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Minerva;
-			sourceTree = "<group>";
-		};
-		4CBE14B3306ECAE200D4B7B1 /* MinervaTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MinervaTests;
-			sourceTree = "<group>";
-		};
-		4CBE14BD306ECAE200D4B7B1 /* MinervaUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MinervaUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -62,20 +33,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4CBE14AD306ECAE200D4B7B1 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4CBE14B7306ECAE200D4B7B1 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -83,8 +40,6 @@
 			isa = PBXGroup;
 			children = (
 				4CBE14A5306ECAE100D4B7B1 /* Minerva */,
-				4CBE14B3306ECAE200D4B7B1 /* MinervaTests */,
-				4CBE14BD306ECAE200D4B7B1 /* MinervaUITests */,
 				4CBE14A4306ECAE100D4B7B1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -93,8 +48,6 @@
 			isa = PBXGroup;
 			children = (
 				4CBE14A3306ECAE100D4B7B1 /* Minerva.app */,
-				4CBE14B0306ECAE200D4B7B1 /* MinervaTests.xctest */,
-				4CBE14BA306ECAE200D4B7B1 /* MinervaUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -126,52 +79,6 @@
 			productReference = 4CBE14A3306ECAE100D4B7B1 /* Minerva.app */;
 			productType = "com.apple.product-type.application";
 		};
-		4CBE14AF306ECAE200D4B7B1 /* MinervaTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 4CBE14C7306ECAE200D4B7B1 /* Build configuration list for PBXNativeTarget "MinervaTests" */;
-			buildPhases = (
-				4CBE14AC306ECAE200D4B7B1 /* Sources */,
-				4CBE14AD306ECAE200D4B7B1 /* Frameworks */,
-				4CBE14AE306ECAE200D4B7B1 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				4CBE14B2306ECAE200D4B7B1 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				4CBE14B3306ECAE200D4B7B1 /* MinervaTests */,
-			);
-			name = MinervaTests;
-			packageProductDependencies = (
-			);
-			productName = MinervaTests;
-			productReference = 4CBE14B0306ECAE200D4B7B1 /* MinervaTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		4CBE14B9306ECAE200D4B7B1 /* MinervaUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 4CBE14CA306ECAE200D4B7B1 /* Build configuration list for PBXNativeTarget "MinervaUITests" */;
-			buildPhases = (
-				4CBE14B6306ECAE200D4B7B1 /* Sources */,
-				4CBE14B7306ECAE200D4B7B1 /* Frameworks */,
-				4CBE14B8306ECAE200D4B7B1 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				4CBE14BC306ECAE200D4B7B1 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				4CBE14BD306ECAE200D4B7B1 /* MinervaUITests */,
-			);
-			name = MinervaUITests;
-			packageProductDependencies = (
-			);
-			productName = MinervaUITests;
-			productReference = 4CBE14BA306ECAE200D4B7B1 /* MinervaUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,14 +91,6 @@
 				TargetAttributes = {
 					4CBE14A2306ECAE100D4B7B1 = {
 						CreatedOnToolsVersion = 26.6;
-					};
-					4CBE14AF306ECAE200D4B7B1 = {
-						CreatedOnToolsVersion = 26.6;
-						TestTargetID = 4CBE14A2306ECAE100D4B7B1;
-					};
-					4CBE14B9306ECAE200D4B7B1 = {
-						CreatedOnToolsVersion = 26.6;
-						TestTargetID = 4CBE14A2306ECAE100D4B7B1;
 					};
 				};
 			};
@@ -214,28 +113,12 @@
 			projectRoot = "";
 			targets = (
 				4CBE14A2306ECAE100D4B7B1 /* Minerva */,
-				4CBE14AF306ECAE200D4B7B1 /* MinervaTests */,
-				4CBE14B9306ECAE200D4B7B1 /* MinervaUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		4CBE14A1306ECAE100D4B7B1 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4CBE14AE306ECAE200D4B7B1 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4CBE14B8306ECAE200D4B7B1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -252,34 +135,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4CBE14AC306ECAE200D4B7B1 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		4CBE14B6306ECAE200D4B7B1 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		4CBE14B2306ECAE200D4B7B1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 4CBE14A2306ECAE100D4B7B1 /* Minerva */;
-			targetProxy = 4CBE14B1306ECAE200D4B7B1 /* PBXContainerItemProxy */;
-		};
-		4CBE14BC306ECAE200D4B7B1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 4CBE14A2306ECAE100D4B7B1 /* Minerva */;
-			targetProxy = 4CBE14BB306ECAE200D4B7B1 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4CBE14C2306ECAE200D4B7B1 /* Debug */ = {
@@ -467,90 +323,6 @@
 			};
 			name = Release;
 		};
-		4CBE14C8306ECAE200D4B7B1 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = KS6UTYB77U;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.joshuanovak.MinervaTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Minerva.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Minerva";
-			};
-			name = Debug;
-		};
-		4CBE14C9306ECAE200D4B7B1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = KS6UTYB77U;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.joshuanovak.MinervaTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Minerva.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Minerva";
-			};
-			name = Release;
-		};
-		4CBE14CB306ECAE200D4B7B1 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = KS6UTYB77U;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.joshuanovak.MinervaUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Minerva;
-			};
-			name = Debug;
-		};
-		4CBE14CC306ECAE200D4B7B1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = KS6UTYB77U;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.joshuanovak.MinervaUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Minerva;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -568,24 +340,6 @@
 			buildConfigurations = (
 				4CBE14C5306ECAE200D4B7B1 /* Debug */,
 				4CBE14C6306ECAE200D4B7B1 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		4CBE14C7306ECAE200D4B7B1 /* Build configuration list for PBXNativeTarget "MinervaTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4CBE14C8306ECAE200D4B7B1 /* Debug */,
-				4CBE14C9306ECAE200D4B7B1 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		4CBE14CA306ECAE200D4B7B1 /* Build configuration list for PBXNativeTarget "MinervaUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4CBE14CB306ECAE200D4B7B1 /* Debug */,
-				4CBE14CC306ECAE200D4B7B1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
